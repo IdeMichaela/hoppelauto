@@ -100,14 +100,16 @@ Weil jeder Store mit einem eigenen Schlüssel signiert, lässt sich die App nich
 
 ## Bilder für die Stores
 
-| Bild                                   | Größe                                 |
-|----------------------------------------|---------------------------------------|
-| `icon.png`                             | 512 × 512                             |
-| `featureGraphic.png`                   | 1024 × 500                            |
-| `phoneScreenshots/1.png` bis `8.png`   | 1920 × 1080 (16:9)                    |
-| `play-foldable`: `1x1`, `4x3`, `16x10` | 2048 × 2048, 2048 × 1536, 1920 × 1200 |
+| Bild                                            | Größe                                              |
+|-------------------------------------------------|----------------------------------------------------|
+| `icon.png`                                      | 512 × 512                                          |
+| `featureGraphic.png`                            | 1024 × 500                                         |
+| `phoneScreenshots/1.png` bis `8.png`            | 1920 × 1080 (16:9)                                 |
+| `sevenInchScreenshots`, `tenInchScreenshots`    | 2560 × 1440 (16:9), beide Ordner gleich            |
+| `play-foldable`: `1x1`, `4x3`, `16x10`, `10x16` | 2048 × 2048, 2048 × 1536, 1920 × 1200, 1200 × 1920 |
 
-Bilder für aufgeklappte Foldables liegen in `fastlane/play-foldable`, mit dem Seitenverhältnis im Namen. fastlane kennt diese Art noch nicht, sie
+Bilder für Foldables liegen in `fastlane/play-foldable`, mit dem Seitenverhältnis im Namen. Die Play Console verlangt sie aufgeklappt in 1:1 und 4:3 und
+zugeklappt hochkant in 10:16. fastlane kennt diese Art noch nicht, sie
 werden in der Play Console von Hand hochgeladen. Ab April 2027 verlangt Google davon mindestens drei, bei Spielen je eines in 1:1, 4:3 und 16:10.
 Ab August 2027 müssen Spiele außerdem auf großen Bildschirmen in jeder Fensterform gut laufen
 ([Ankündigung](https://developer.android.com/blog/posts/elevating-game-quality-foldables-large-screens-google-play)).
