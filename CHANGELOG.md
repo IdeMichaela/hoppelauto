@@ -1,0 +1,17 @@
+# Änderungen / Changelog
+
+Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Nummern nach [Semantic Versioning](https://semver.org/lang/de/).
+Einträge auf Deutsch und Englisch. / Entries in German and English.
+
+## [Unveröffentlicht / Unreleased]
+
+## [1.0.0]
+
+Erste Veröffentlichung. / First release.
+
+- Fahren, Springen, Bonus-Aufgaben und Garage mit 17 Fahrzeugen in sieben Landschaften, jede mit eigener Musik.
+- Endlos-Modus ohne „Fahrt vorbei“, Elternseite mit Einstellungen, Datenschutz und Impressum.
+- Deutsch und Englisch, bedienbar mit TalkBack, Schaltersteuerung, Tastatur und Spielcontroller.
+- *Drive, jump, bonus tasks and a garage with 17 vehicles in seven worlds, each with its own music.*
+- *Endless mode without any game over, page for parents with settings, privacy policy and legal notice.*
+- *German and English, works with TalkBack, Switch Access, keyboard and game controller.*

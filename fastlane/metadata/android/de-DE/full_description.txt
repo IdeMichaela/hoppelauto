@@ -1,0 +1,14 @@
+Ein einfaches Fahrspiel im Comic-Stil, das kleine Kinder ohne Lesen spielen können.
+
+<b>Fahren:</b> Rechts tippen fährt vorwärts, links rückwärts. Über Hügel und Schanzen springen, Münzen und Benzin sammeln.
+<b>Springen:</b> Das Auto fährt von selbst. Tippen springt über Steine, Heuballen und Schluchten, noch ein Tipp in der Luft macht einen Doppelsprung.
+<b>Bonus-Aufgaben:</b> „Sammle 3 blaue Sterne“: beim Fahren und Springen spielerisch Farben, Formen und Zählen üben. Falsches bremst nur kurz.
+<b>Garage:</b> Farbe, Fahrzeug, Reifen und Aufkleber aussuchen, von Bagger, Autotransporter und Feuerwehr bis zum Traktor mit Regenbogen-Rädern. Ans Steuer dürfen auch Hamster, Hund oder Ente, mit Mütze oder Piratenhut. Dazu Landschaften mit Eis, Matsch, Nacht, Stadt, Unterwasser und Wolkenstadt, bezahlt mit gesammelten Münzen.
+
+<b>Für Eltern</b>
+* Auf Wunsch endlos spielen, ganz ohne „Fahrt vorbei“
+* Soundeffekte, Musik und Bonus-Aufgaben abschaltbar
+* Menü und Garage mit Vorlesehilfe (TalkBack), Schaltersteuerung und Tastatur bedienbar
+* keine Werbung, keine Käufe, kein Konto, keine Datensammlung
+* braucht keine einzige Berechtigung und keinen Internetzugriff
+* Deutsch und Englisch

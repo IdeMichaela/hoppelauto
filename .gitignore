@@ -1,0 +1,28 @@
+# Build
+build/
+.gradle/
+.kotlin/
+captures/
+*.apk
+*.aab
+
+# Entwicklungsumgebung (geteilt: Startkonfiguration in .run/ und Wörterbuch für die Rechtschreibprüfung)
+.idea/*
+!.idea/dictionaries/
+*.iml
+.vscode/
+
+# Lokale Einstellungen und Schlüssel: niemals einchecken
+local.properties
+keystore.properties
+*.jks
+*.keystore
+fastlane/play-key.json
+
+# Von fastlane erzeugt
+fastlane/README.md
+fastlane/report.xml
+
+# Betriebssystem
+.DS_Store
+Thumbs.db

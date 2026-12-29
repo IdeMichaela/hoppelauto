@@ -1,0 +1,14 @@
+A simple cartoon driving game that small children can play without reading.
+
+<b>Drive:</b> Tap right to go forward, left to go backward. Jump over hills and ramps, collect coins and fuel.
+<b>Jump:</b> The car drives by itself. Tap to jump over rocks, hay bales and gorges, tap again in the air for a double jump.
+<b>Bonus tasks:</b> “Collect 3 blue stars”: practice colors, shapes and counting while driving and jumping. Wrong ones only slow you down for a moment.
+<b>Garage:</b> Choose color, vehicle, wheels and stickers, from excavator, car transporter and fire truck to a tractor with rainbow wheels. A hamster, dog or duck can drive too, with a cap or a pirate hat. Plus worlds with ice, mud, night, city, underwater and cloud city, paid for with collected coins.
+
+<b>For parents</b>
+* Optional endless play without any game over
+* Sound effects, music and bonus tasks can be switched off
+* Menu and garage work with TalkBack, Switch Access and a keyboard
+* no ads, no purchases, no account, no data collection
+* needs no permission at all, not even internet access
+* German and English

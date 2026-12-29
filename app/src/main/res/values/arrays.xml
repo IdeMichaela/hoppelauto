@@ -1,0 +1,134 @@
+<!-- Namen zum Vorlesen. Reihenfolge wie in den Aufzählungen in CarConfig.kt. -->
+<resources>
+    <string-array name="garage_tabs">
+        <item>Vehicle</item>
+        <item>Color</item>
+        <item>Wheels</item>
+        <item>Sticker</item>
+        <item>Roof decoration</item>
+        <item>Head and hairstyle</item>
+        <item>Hair and fur color</item>
+        <item>Hat</item>
+        <item>World</item>
+    </string-array>
+    <string-array name="bodies">
+        <item>Pickup</item>
+        <item>Small round car</item>
+        <item>Off-road car</item>
+        <item>Ride-on car</item>
+        <item>Motorcycle</item>
+        <item>Police car</item>
+        <item>Bus</item>
+        <item>Ambulance</item>
+        <item>Truck</item>
+        <item>Tow truck</item>
+        <item>Race car</item>
+        <item>Excavator</item>
+        <item>Garbage truck</item>
+        <item>Concrete mixer</item>
+        <item>Fire truck</item>
+        <item>Car transporter</item>
+        <item>Tractor</item>
+    </string-array>
+    <string-array name="car_colors">
+        <item>Red</item>
+        <item>Blue</item>
+        <item>Yellow</item>
+        <item>Green</item>
+        <item>Pink</item>
+        <item>Purple</item>
+        <item>Orange</item>
+        <item>Turquoise</item>
+        <item>White</item>
+        <item>Black</item>
+        <item>Gold</item>
+    </string-array>
+    <string-array name="wheels">
+        <item>Monster wheels</item>
+        <item>Normal wheels</item>
+        <item>Sport wheels</item>
+        <item>Star wheels</item>
+        <item>Donut wheels</item>
+        <item>Flower wheels</item>
+        <item>Soccer ball wheels</item>
+        <item>Happy face wheels</item>
+        <item>Rainbow wheels</item>
+    </string-array>
+    <string-array name="stickers">
+        <item>No sticker</item>
+        <item>Flames</item>
+        <item>Heart</item>
+        <item>Star</item>
+        <item>Stripes</item>
+        <item>Flower</item>
+        <item>Lightning</item>
+        <item>Number one</item>
+        <item>Happy face</item>
+        <item>Paw</item>
+        <item>Rainbow</item>
+    </string-array>
+    <string-array name="extras">
+        <item>Nothing on the roof</item>
+        <item>Flag</item>
+        <item>Propeller</item>
+        <item>Pinwheel</item>
+        <item>Surfboard</item>
+        <item>Gift</item>
+        <item>Rubber duck</item>
+        <item>Satellite dish</item>
+        <item>Bunny ears</item>
+        <item>Rocket</item>
+        <item>Helicopter</item>
+        <item>Ferris wheel</item>
+        <item>Merry-go-round</item>
+        <item>Crown</item>
+    </string-array>
+    <string-array name="drivers">
+        <item>Child with short hair</item>
+        <item>Child without hair</item>
+        <item>Child with long hair</item>
+        <item>Child with a ponytail</item>
+        <item>Child with a braid</item>
+        <item>Child with a bun</item>
+        <item>Child with curls</item>
+        <item>Child with spiky hair</item>
+        <item>Hamster</item>
+        <item>Dog</item>
+        <item>Duck</item>
+        <item>Cat</item>
+        <item>Robot</item>
+    </string-array>
+    <string-array name="hats">
+        <item>Helmet</item>
+        <item>No hat</item>
+        <item>Cap</item>
+        <item>Bow</item>
+        <item>Woolly hat</item>
+        <item>Cowboy hat</item>
+        <item>Chef hat</item>
+        <item>Pirate hat</item>
+        <item>Headphones</item>
+    </string-array>
+    <string-array name="hair">
+        <item>Brown</item>
+        <item>Blonde</item>
+        <item>Black</item>
+        <item>Red</item>
+        <item>Caramel</item>
+        <item>Yellow</item>
+        <item>Grey</item>
+        <item>White</item>
+        <item>Pink</item>
+        <item>Blue</item>
+        <item>Green</item>
+    </string-array>
+    <string-array name="worlds">
+        <item>Meadow</item>
+        <item>Ice</item>
+        <item>Mud</item>
+        <item>Night</item>
+        <item>City</item>
+        <item>Cloud city</item>
+        <item>Underwater</item>
+    </string-array>
+</resources>

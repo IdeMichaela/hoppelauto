@@ -1,0 +1,134 @@
+<!-- Namen zum Vorlesen. Reihenfolge wie in den Aufzählungen in CarConfig.kt. -->
+<resources>
+    <string-array name="garage_tabs">
+        <item>Fahrzeug</item>
+        <item>Farbe</item>
+        <item>Reifen</item>
+        <item>Aufkleber</item>
+        <item>Dach-Extra</item>
+        <item>Kopf und Frisur</item>
+        <item>Haar- und Fellfarbe</item>
+        <item>Mütze</item>
+        <item>Landschaft</item>
+    </string-array>
+    <string-array name="bodies">
+        <item>Pick-up</item>
+        <item>Kugelauto</item>
+        <item>Geländewagen</item>
+        <item>Rutschauto</item>
+        <item>Motorrad</item>
+        <item>Polizeiauto</item>
+        <item>Bus</item>
+        <item>Krankenwagen</item>
+        <item>Laster</item>
+        <item>Abschleppwagen</item>
+        <item>Rennwagen</item>
+        <item>Bagger</item>
+        <item>Müllauto</item>
+        <item>Betonmischer</item>
+        <item>Feuerwehr</item>
+        <item>Autotransporter</item>
+        <item>Traktor</item>
+    </string-array>
+    <string-array name="car_colors">
+        <item>Rot</item>
+        <item>Blau</item>
+        <item>Gelb</item>
+        <item>Grün</item>
+        <item>Rosa</item>
+        <item>Lila</item>
+        <item>Orange</item>
+        <item>Türkis</item>
+        <item>Weiß</item>
+        <item>Schwarz</item>
+        <item>Gold</item>
+    </string-array>
+    <string-array name="wheels">
+        <item>Monsterreifen</item>
+        <item>Normale Reifen</item>
+        <item>Sportreifen</item>
+        <item>Sternreifen</item>
+        <item>Donutreifen</item>
+        <item>Blumenreifen</item>
+        <item>Fußballreifen</item>
+        <item>Lachgesicht-Reifen</item>
+        <item>Regenbogenreifen</item>
+    </string-array>
+    <string-array name="stickers">
+        <item>Kein Aufkleber</item>
+        <item>Flammen</item>
+        <item>Herz</item>
+        <item>Stern</item>
+        <item>Streifen</item>
+        <item>Blume</item>
+        <item>Blitz</item>
+        <item>Nummer eins</item>
+        <item>Lachgesicht</item>
+        <item>Pfote</item>
+        <item>Regenbogen</item>
+    </string-array>
+    <string-array name="extras">
+        <item>Nichts auf dem Dach</item>
+        <item>Fahne</item>
+        <item>Propeller</item>
+        <item>Windrad</item>
+        <item>Surfbrett</item>
+        <item>Geschenk</item>
+        <item>Quietscheente</item>
+        <item>Satellitenschüssel</item>
+        <item>Hasenohren</item>
+        <item>Rakete</item>
+        <item>Hubschrauber</item>
+        <item>Riesenrad</item>
+        <item>Karussell</item>
+        <item>Krone</item>
+    </string-array>
+    <string-array name="drivers">
+        <item>Kind mit kurzen Haaren</item>
+        <item>Kind ohne Haare</item>
+        <item>Kind mit langen Haaren</item>
+        <item>Kind mit Pferdeschwanz</item>
+        <item>Kind mit geflochtenem Zopf</item>
+        <item>Kind mit Dutt</item>
+        <item>Kind mit Locken</item>
+        <item>Kind mit Igelfrisur</item>
+        <item>Hamster</item>
+        <item>Hund</item>
+        <item>Ente</item>
+        <item>Katze</item>
+        <item>Roboter</item>
+    </string-array>
+    <string-array name="hats">
+        <item>Helm</item>
+        <item>Ohne Mütze</item>
+        <item>Kappe</item>
+        <item>Schleife</item>
+        <item>Wollmütze</item>
+        <item>Cowboyhut</item>
+        <item>Kochmütze</item>
+        <item>Piratenhut</item>
+        <item>Kopfhörer</item>
+    </string-array>
+    <string-array name="hair">
+        <item>Braun</item>
+        <item>Blond</item>
+        <item>Schwarz</item>
+        <item>Rot</item>
+        <item>Karamell</item>
+        <item>Gelb</item>
+        <item>Grau</item>
+        <item>Weiß</item>
+        <item>Rosa</item>
+        <item>Blau</item>
+        <item>Grün</item>
+    </string-array>
+    <string-array name="worlds">
+        <item>Wiese</item>
+        <item>Eis</item>
+        <item>Matsch</item>
+        <item>Nacht</item>
+        <item>Stadt</item>
+        <item>Wolkenstadt</item>
+        <item>Unterwasser</item>
+    </string-array>
+</resources>

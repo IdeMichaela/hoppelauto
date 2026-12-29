@@ -1,0 +1,2 @@
+package_name("com.github.idemichaela.hoppelauto")
+json_key_file("fastlane/play-key.json") # Schlüssel des Dienstkontos, wird nie eingecheckt

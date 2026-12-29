@@ -1,0 +1,6 @@
+The first version of Hoppelauto:
+* drive over hills and ramps, jump over obstacles and gorges
+* garage with 17 vehicles and many wheels, stickers, heads and hats
+* seven worlds, each with its own music
+* bonus tasks with colors, shapes and counting
+* optional endless play without any game over

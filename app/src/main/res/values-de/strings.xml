@@ -1,0 +1,83 @@
+<resources>
+    <string name="drive">Fahren</string>
+    <string name="jump">Springen</string>
+    <string name="garage">Garage</string>
+    <string name="task_text">Sammle %1$d %2$s %3$s</string>
+    <string name="task_done">Super!</string>
+    <string name="color_red">rote</string>
+    <string name="color_blue">blaue</string>
+    <string name="color_yellow">gelbe</string>
+    <string name="color_green">grüne</string>
+    <string name="color_purple">lila</string>
+    <string name="kind_stars">Sterne</string>
+    <string name="kind_balloons">Luftballons</string>
+    <string name="kind_hearts">Herzen</string>
+    <string name="kind_balls">Bälle</string>
+    <string name="kind_flowers">Blumen</string>
+    <string name="close">Schließen</string>
+    <string name="game_over">Fahrt vorbei</string>
+    <string name="mode_title">Wie willst du spielen?</string>
+    <string name="mode_endless">Endlos</string>
+    <string name="mode_endless_hint">Nach einem Unfall geht es weiter</string>
+    <string name="mode_ending">Mit Ende</string>
+    <string name="mode_ending_hint">Nach einem Unfall ist die Fahrt vorbei</string>
+    <string name="mode_later">Für die Kleinsten passt „Endlos“. Später änderbar über den Info-Knopf.</string>
+    <string name="parents_title">Für Eltern</string>
+    <string name="sound">Soundeffekte</string>
+    <string name="music">Musik</string>
+    <string name="music_hint">Leise Musik beim Fahren und Springen, jede Landschaft hat ihre eigene.</string>
+    <string name="testing">Zum Testen (nur Debug-Version)</string>
+    <string name="unlock_all">Alles freischalten</string>
+    <string name="unlock_all_warning">Alle Teile und Landschaften gelten dann als gekauft. Rückgängig machen lässt sich das nur, indem du den Spielstand zurücksetzt.</string>
+    <string name="reset">Spielstand zurücksetzen</string>
+    <string name="reset_warning">Münzen, gekaufte Teile, Auto und Einstellungen werden gelöscht, wie bei einer neuen Installation. Das lässt sich nicht rückgängig machen.</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="settings">Einstellungen</string>
+    <string name="bonus">Bonus-Aufgaben</string>
+    <string name="bonus_hint">Ein: Ab und zu kommt eine kleine Aufgabe wie „Sammle 3 blaue Sterne“. Aus: nur Fahren und Springen, ohne Sterne, Luftballons und andere Sammelsachen.</string>
+    <string name="to_menu">Zum Menü</string>
+    <string name="again">Nochmal</string>
+    <string name="forward">Vorwärts fahren</string>
+    <string name="backward">Rückwärts fahren</string>
+    <string name="language_switch">Sprache: Deutsch. Auf Englisch umschalten</string>
+    <string name="coins_label">Münzen: %1$d</string>
+    <string name="cleared_label">Geschaffte Hindernisse: %1$d</string>
+    <string name="part_price">%1$s, Preis: %2$s, anprobieren</string>
+    <string name="part_buy">%1$s ist anprobiert, für %2$s kaufen</string>
+    <plurals name="coins">
+        <item quantity="one">%1$d Münze</item>
+        <item quantity="other">%1$d Münzen</item>
+    </plurals>
+    <string name="more">Weitere zeigen</string>
+    <string name="less">Vorherige zeigen</string>
+    <string name="endless">Endlos spielen</string>
+    <string name="endless_hint">Ein: Das Spiel endet nie, Fehler sind nicht schlimm; gut für die Kleinsten. Aus, für Größere: Bei leerem Tank, Überschlag, Zusammenstoß oder Sturz ist die Fahrt vorbei.</string>
+    <string name="imprint">Impressum</string>
+    <string name="imprint_html"><![CDATA[
+        <p>Angaben gemäß § 5 DDG:<br>Michaela Ide<br>C/O www.impressum-ohne-adresse.de<br>Wernher-von-Braun-Str. 5-7<br>69214 Eppelheim<br>E-Mail: michaela.ide.dev@gmail.com</p>
+        <p>Verantwortlich für den Inhalt: Michaela Ide (Anschrift wie oben)</p>
+        <p>Impressum ohne Adresse (www.impressum-ohne-adresse.de) wird zur Verfügung gestellt von Antavi IT Solutions GmbH (www.antavi.de).</p>
+        <p>Stand: 28.12.2026. Die jeweils aktuelle Fassung steht unter idemichaela.github.io/impressum</p>
+    ]]></string>
+    <string name="privacy">Datenschutzerklärung</string>
+    <string name="privacy_html"><![CDATA[
+        <p>Diese App erhebt und überträgt keine personenbezogenen Daten. Sie braucht keine Berechtigungen und hat keinen Internetzugriff, keine Werbung, keine In-App-Käufe, keine Benutzerkonten und keine Analyse-Dienste.</p>
+        <p>Gesammelte Münzen, das gewählte Auto, die Sprache und die Einstellungen werden nur auf diesem Gerät gespeichert. Sie werden gelöscht, wenn du die App deinstallierst oder ihre Daten löschst.</p>
+        <p>Die Münzen sind Spielgeld. Man kann sie nicht mit echtem Geld kaufen.</p>
+        <p>Der Store, aus dem du die App lädst, und Android selbst können eigene Daten verarbeiten, zum Beispiel Absturzberichte. Dafür gelten deren Datenschutzerklärungen.</p>
+        <p>Verantwortlich für den Datenschutz ist Michaela Ide. Anschrift und E-Mail-Adresse stehen oben im Impressum.</p>
+    ]]></string>
+    <string name="accessibility">Barrierefreiheit</string>
+    <string name="accessibility_html"><![CDATA[
+        <p>Hoppelauto soll für möglichst viele Kinder und Eltern nutzbar sein. Diese Erklärung ist freiwillig und beruht auf einer Selbsteinschätzung vom Dezember 2026.</p>
+        <p><b>Das geht:</b><br>• Startseite, Garage, Einstellungen, Impressum und Datenschutzerklärung haben Beschriftungen für Vorlesehilfen (TalkBack) und Schaltersteuerung.<br>• Alles lässt sich auch mit Tastatur oder Spielcontroller bedienen.<br>• Diese Seite folgt der in Android eingestellten Schriftgröße.<br>• Spielen geht ohne Lesen, ohne Ton und ohne Zeitdruck („Endlos spielen“).<br>• Leicht verwechselbare Farben stehen sich in Aufgaben nie gegenüber.</p>
+        <p><b>Das geht nicht:</b><br>• Fahren und Springen muss man sehen können. Blind sind sie nicht sinnvoll spielbar.<br>• Texte im Spiel selbst wachsen nicht mit der Schriftgröße von Android.<br>• Der Lizenztext der Bibliotheken ist nur auf Englisch verfügbar.</p>
+        <p>Du stößt auf eine Barriere? Schreib mir, die E-Mail-Adresse steht oben im Impressum.</p>
+    ]]></string>
+    <string name="licenses">Lizenzen</string>
+    <string name="licenses_html"><![CDATA[
+        <p>Hoppelauto {version}</p>
+        <p>Diese App ist freie Software unter der EUPL-1.2: eupl.eu/1.2/de</p>
+        <p>Sie enthält die Kotlin-Standardbibliothek und die JetBrains Java Annotations, © JetBrains s.r.o. und Mitwirkende, unter der Apache License 2.0 (Text unten).</p>
+    ]]></string>
+</resources>

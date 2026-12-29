@@ -1,0 +1,6 @@
+Die erste Version von Hoppelauto:
+* Fahren über Hügel und Schanzen, Springen über Hindernisse und Schluchten
+* Garage mit 17 Fahrzeugen, vielen Reifen, Aufklebern, Köpfen und Mützen
+* sieben Landschaften mit eigener Musik
+* Bonus-Aufgaben zu Farben, Formen und Zählen
+* auf Wunsch endlos, ohne „Fahrt vorbei“

@@ -1,0 +1,38 @@
+# Nur für Google Play. F-Droid liest aus diesem Ordner allein `metadata`. Anleitung: RELEASING.md
+default_platform(:android)
+
+platform :android do
+  desc "Alles bei Google Play prüfen, ohne etwas zu ändern"
+  lane :check do
+    build
+    upload_to_play_store(track: "internal", release_status: "draft", validate_only: true)
+  end
+
+  desc "App, Texte und Bilder als Entwurf in den internen Test laden"
+  lane :internal do
+    build
+    upload_to_play_store(track: "internal", release_status: "draft")
+  end
+
+  desc "Nur Texte und Bilder hochladen"
+  lane :texts do
+    # Ohne Angabe sucht fastlane eine Version in der Produktion, die es anfangs noch nicht gibt.
+    upload_to_play_store(track: "internal", skip_upload_aab: true, skip_upload_apk: true, skip_upload_changelogs: true)
+  end
+
+  # Signiert mit den Angaben aus keystore.properties. Im Gradle-Projekt steht davon nichts, F-Droid signiert selbst.
+  private_lane :build do
+    keys = File.readlines("../keystore.properties", chomp: true).grep(/=/).to_h { |line| line.split("=", 2).map(&:strip) }
+    gradle(
+      task: "clean bundleRelease",
+      flags: "--no-configuration-cache",
+      print_command: false,
+      properties: {
+        "android.injected.signing.store.file" => File.expand_path(keys["storeFile"], ".."),
+        "android.injected.signing.store.password" => keys["storePassword"],
+        "android.injected.signing.key.alias" => keys["keyAlias"],
+        "android.injected.signing.key.password" => keys["keyPassword"],
+      },
+    )
+  end
+end
