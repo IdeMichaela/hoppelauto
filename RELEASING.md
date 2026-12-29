@@ -9,7 +9,10 @@ Texte und Bilder liegen einmal unter `fastlane/metadata/android` und gelten für
 2. In `CHANGELOG.md` den Abschnitt „Unveröffentlicht“ in die neue Version umbenennen, mit Datum.
 3. Kurzfassung nach `fastlane/metadata/android/{de-DE,en-US}/changelogs/<versionCode>.txt`, höchstens 500 Zeichen.
 4. `./gradlew testDebugUnitTest lintDebug assembleRelease bundleRelease`
-5. `development` in `main` übernehmen, auf `main` das Tag `v<versionName>` setzen und beides hochladen.
+5. `development` in `main` übernehmen und hochladen. Auf GitHub unter Actions prüfen, ob CI durchläuft, sonst dort von Hand starten.
+6. Auf `main` das Tag `v<versionName>` setzen und hochladen. Ein veröffentlichtes Tag nie mehr ändern, lieber eine neue Version machen.
+7. Erst jetzt aus genau diesem Stand das App Bundle für Google Play und die APK für GitHub bauen und signieren.
+8. Auf GitHub ein Release zum Tag anlegen und die signierte APK als `hoppelauto-<versionName>.apk` anhängen. Fertige Dateien gehören nie ins Repository.
 
 ## Google Play
 

@@ -5,7 +5,7 @@ Einträge auf Deutsch und Englisch. / Entries in German and English.
 
 ## [Unveröffentlicht / Unreleased]
 
-## [1.0.0]
+## [1.0.0] - 2026-12-29
 
 Erste Veröffentlichung. / First release.
 
