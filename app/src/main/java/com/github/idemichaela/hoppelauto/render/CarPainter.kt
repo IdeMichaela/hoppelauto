@@ -563,7 +563,7 @@ object CarPainter {
             c.drawLine(-30f, -64f, -12f, -96f, Pen.line(color, 24f + grow))
             c.drawLine(-10f, -92f, 32f, -86f, Pen.line(color, 9f + grow))
         }
-        DriverPainter.head(c, car.driver, car.hat, car.hair, headX, headY)
+        DriverPainter.head(c, car, headX, headY)
     }
 
     /** Blaulicht, wechselt beim Fahren ruhig ab: höchstens dreimal je Sekunde, schnelles Blitzen kann Anfälle auslösen. */
@@ -785,7 +785,7 @@ object CarPainter {
         val s = ((room + lower) / needed).coerceIn(0.7f, 1f)
         val y = shape.driverY + lower
         Pen.box(c, x - 19f, y + 14f, x + 15f, y + 50f, 12f, 0xFFFF8A3D.toInt(), 4f)
-        DriverPainter.head(c, car.driver, car.hat, car.hair, x, y, s)
+        DriverPainter.head(c, car, x, y, s)
     }
 
     /** Aufkleber mit der Mitte bei [x], [y] und der Vergrößerung [s]. */

@@ -84,13 +84,24 @@ enum class Extra(override val price: Int) : Part {
     ROCKET(300), HELICOPTER(350), FERRIS_WHEEL(400), CAROUSEL(450), CROWN(500)
 }
 
-/** Köpfe: Kinder mit verschiedenen Frisuren (auch ohne Haare) und Tiere. Tiere bringen ihre [typicalHair] mit, danach ist jede möglich. */
-enum class Driver(override val price: Int, val typicalHair: Hair? = null) : Part {
-    KID(0), BALD(0), LONG(0), PONYTAIL(0), BRAID(80), BUN(80), CURLS(80), SPIKY(80),
+/** Hautfarben der Kinder, alle kostenlos. Auch auf der dunkelsten müssen Auge und Mund gut zu sehen sein. */
+enum class Skin(val argb: Int) : Part {
+    PALE(0xFFFFF1E6.toInt()), LIGHT(0xFFFFD9B0.toInt()), OCHRE(0xFFE9BC78.toInt()), BROWN(0xFFB97D52.toInt());
+
+    override val price get() = 0
+}
+
+/** Tiere am Steuer. Sie bringen ihre [typicalHair] mit, danach ist jede möglich. */
+enum class Animal(override val price: Int, val typicalHair: Hair) : Part {
     HAMSTER(200, Hair.CARAMEL), DOG(250, Hair.CARAMEL), DUCK(300, Hair.YELLOW), CAT(350, Hair.GREY), ROBOT(500, Hair.GREY)
 }
 
-/** Kopfbedeckungen, sie passen auf jeden [Driver]. */
+/** Frisuren der Kinder, auch ohne Haare. */
+enum class Hairstyle(override val price: Int) : Part {
+    KID(0), BALD(0), LONG(0), PONYTAIL(0), BRAID(80), BUN(80), CURLS(80), SPIKY(80)
+}
+
+/** Kopfbedeckungen, sie passen auf jeden Kopf. */
 enum class Hat(override val price: Int) : Part {
     HELMET(0), NONE(0), CAP(80), BOW(80), BEANIE(100), COWBOY(150), CHEF(150), PIRATE(200), HEADPHONES(200)
 }
@@ -111,14 +122,19 @@ enum class World(override val price: Int, val speed: Float = 1f, val traction: F
     CLOUDS(800, gravity = 0.85f), UNDERWATER(900, 0.92f, gravity = 0.75f)
 }
 
-/** Das zusammengestellte Auto samt Fahrer. Die Vorgaben sind das Auto vom ersten Start. */
+/**
+ * Das zusammengestellte Auto samt Fahrer. Die Vorgaben sind das Auto vom ersten Start.
+ * Sitzt ein [animal] am Steuer, bleiben [skin] und [hairstyle] für das nächste Kind gemerkt.
+ */
 data class CarConfig(
     val body: Body = Body.PICKUP,
     val color: CarColor = CarColor.RED,
     val wheel: Wheel = Wheel.MONSTER,
     val sticker: Sticker = Sticker.FLAMES,
     val extra: Extra = Extra.NONE,
-    val driver: Driver = Driver.KID,
+    val skin: Skin = Skin.LIGHT,
+    val animal: Animal? = null,
+    val hairstyle: Hairstyle = Hairstyle.KID,
     val hat: Hat = Hat.HELMET,
     val hair: Hair = Hair.BROWN,
 ) {
@@ -129,10 +145,23 @@ data class CarConfig(
         is Wheel -> copy(wheel = part)
         is Sticker -> copy(sticker = part)
         is Extra -> copy(extra = part)
-        is Driver -> if (part == driver) this else copy(driver = part, hair = part.typicalHair ?: if (hair == driver.typicalHair) Hair.BROWN else hair)
+        is Skin -> withChild().copy(skin = part)
+        is Animal -> if (part == animal) this else copy(animal = part, hair = part.typicalHair)
+        // Tiere haben keine Frisur: Wer eine aussucht, möchte wieder ein Kind.
+        is Hairstyle -> withChild().copy(hairstyle = part)
         is Hat -> copy(hat = part)
         is Hair -> copy(hair = part)
         else -> this
+    }
+
+    /** Mit Kind statt Tier am Steuer. Selbst gewählte Farben bleiben, das Fell des Tiers nicht. */
+    private fun withChild() = if (animal == null) this else copy(animal = null, hair = if (hair == animal.typicalHair) Hair.BROWN else hair)
+
+    /** Ist [part] gerade eingebaut? Haut und Frisur zählen nur, solange ein Kind fährt. */
+    fun has(part: Part) = when (part) {
+        is Skin -> animal == null && part == skin
+        is Hairstyle -> animal == null && part == hairstyle
+        else -> part == color || part == body || part == wheel || part == sticker || part == extra || part == animal || part == hat || part == hair
     }
 
     /** Fahrverhalten auf der Wiese, für andere Landschaften siehe [Handling.on]. */

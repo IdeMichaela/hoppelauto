@@ -174,7 +174,7 @@ class GameTest : AndroidTest() {
         val tabs = game.list(R.array.garage_tabs)
         val lists = intArrayOf(
             R.array.bodies, R.array.car_colors, R.array.wheels, R.array.stickers, R.array.extras,
-            R.array.drivers, R.array.hair, R.array.hats, R.array.worlds,
+            R.array.heads, R.array.hairstyles, R.array.hair, R.array.hats, R.array.worlds,
         )
         for ((i, tab) in tabs.withIndex()) {
             // Reiter außerhalb des Bilds kommen beim Weiterblättern ins Bild.
@@ -526,7 +526,7 @@ class GameTest : AndroidTest() {
         val finger = PointF(area.centerX() * scale, (area.bottom + 24f) * scale)
         val car = store.car
         touch(MotionEvent.ACTION_DOWN, 0, finger)
-        while (game.targets.none { it.key == "tab8" && it.selected }) game.targets.last { it.key.toString().startsWith("tab") }.action!!.invoke()
+        while (game.targets.none { it.key == "tab9" && it.selected }) game.targets.last { it.key.toString().startsWith("tab") }.action!!.invoke()
         assertTrue(game.targets.any { it.key in World.entries })
         touch(MotionEvent.ACTION_UP, 0, finger)
         assertEquals(car, store.car)

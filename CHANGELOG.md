@@ -13,6 +13,8 @@ Einträge auf Deutsch und Englisch. / Entries in German and English.
 - *Shorter and clearer hints on the first choice and in the settings.*
 - Schatztruhe, Hydrant, Fische und andere Deko haben Ränder in ihrer eigenen Farbe. Schwarz umrandet ist nur, was beim Spielen zählt, zum Beispiel Hindernisse.
 - *Treasure chest, hydrant, fish and other scenery have outlines in their own color. Only things that matter for playing, such as obstacles, are outlined in black.*
+- Vier Hautfarben für die Kinder am Steuer, alle kostenlos. Frisuren haben in der Garage jetzt einen eigenen Reiter.
+- *Four skin colors for the children at the wheel, all free. Hairstyles now have their own tab in the garage.*
 
 ## [1.0.0] - 2026-12-29
 

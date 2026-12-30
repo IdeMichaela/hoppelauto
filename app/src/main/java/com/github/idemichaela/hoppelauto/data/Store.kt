@@ -2,14 +2,16 @@ package com.github.idemichaela.hoppelauto.data
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.github.idemichaela.hoppelauto.model.Animal
 import com.github.idemichaela.hoppelauto.model.Body
 import com.github.idemichaela.hoppelauto.model.CarColor
 import com.github.idemichaela.hoppelauto.model.CarConfig
-import com.github.idemichaela.hoppelauto.model.Driver
 import com.github.idemichaela.hoppelauto.model.Extra
 import com.github.idemichaela.hoppelauto.model.Hair
+import com.github.idemichaela.hoppelauto.model.Hairstyle
 import com.github.idemichaela.hoppelauto.model.Hat
 import com.github.idemichaela.hoppelauto.model.Part
+import com.github.idemichaela.hoppelauto.model.Skin
 import com.github.idemichaela.hoppelauto.model.Sticker
 import com.github.idemichaela.hoppelauto.model.Wheel
 import com.github.idemichaela.hoppelauto.model.World
@@ -77,7 +79,10 @@ class Store(context: Context) {
         load("wheel", Wheel.MONSTER),
         load("sticker", Sticker.FLAMES),
         load("extra", Extra.NONE),
-        load("driver", Driver.KID),
+        load("skin", Skin.LIGHT),
+        // In „driver“ steht das Tier oder die Frisur, wie schon in Version 1.0.0.
+        find<Animal>("driver"),
+        find<Hairstyle>("hairstyle") ?: load("driver", Hairstyle.KID),
         load("hat", Hat.HELMET),
         load("hair", Hair.BROWN),
     )
@@ -89,7 +94,9 @@ class Store(context: Context) {
                 putString("wheel", value.wheel.name)
                 putString("sticker", value.sticker.name)
                 putString("extra", value.extra.name)
-                putString("driver", value.driver.name)
+                putString("skin", value.skin.name)
+                putString("driver", (value.animal ?: value.hairstyle).name)
+                putString("hairstyle", value.hairstyle.name)
                 putString("hat", value.hat.name)
                 putString("hair", value.hair.name)
             }
@@ -135,18 +142,23 @@ class Store(context: Context) {
         is Wheel -> "wheel"
         is Extra -> "extra"
         is World -> "world"
-        is Driver -> "driver"
+        is Animal, is Hairstyle -> "driver"
+        is Skin -> "skin"
         is Hat -> "hat"
         is Hair -> "hair"
         else -> "sticker"
     } + "." + part.name
 
     /** Unbekannte Namen aus einer anderen Version der App zählen als [default]. */
-    private inline fun <reified T : Enum<T>> load(key: String, default: T): T =
-        enumValues<T>().firstOrNull { it.name == prefs.getString(key, null) } ?: default
+    private inline fun <reified T : Enum<T>> load(key: String, default: T): T = find<T>(key) ?: default
+
+    private inline fun <reified T : Enum<T>> find(key: String): T? {
+        val name = prefs.getString(key, null)
+        return enumValues<T>().firstOrNull { it.name == name }
+    }
 
     private companion object {
         val ALL_PARTS: List<Part> = Body.entries + CarColor.entries + Wheel.entries + Sticker.entries + Extra.entries +
-            Driver.entries + Hair.entries + Hat.entries + World.entries
+            Skin.entries + Animal.entries + Hairstyle.entries + Hair.entries + Hat.entries + World.entries
     }
 }

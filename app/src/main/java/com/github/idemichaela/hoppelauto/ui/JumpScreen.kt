@@ -239,7 +239,7 @@ class JumpScreen(game: GameView) : Screen(game) {
         Controls.coinCounter(c, game.left + 116f, game.top + 56f, coins, time)
         Controls.clearedCounter(c, game.right - 30f, game.top + 56f, model.cleared)
         effects.drawCoins(c, game.left + 148f, game.top + 56f, time)
-        if (model.cleared < 3 && model.shouldTap || doubleJumps < 3 && model.secondJumpDue) Controls.hand(c, w * 0.72f, h * 0.48f, time)
+        if (model.cleared < 3 && model.shouldTap || doubleJumps < 3 && model.secondJumpDue) Controls.hand(c, w * 0.72f, h * 0.48f, store.car.skin.argb, time)
         bonus?.drawCard(c)
         over?.draw(c)
     }
