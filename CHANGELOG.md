@@ -11,6 +11,8 @@ Einträge auf Deutsch und Englisch. / Entries in German and English.
 - *Propeller, helicopter and the other turning roof extras spin more calmly at full speed.*
 - „Ohne Ende“ statt „Endlos“, kürzere und klarere Hinweise bei der ersten Auswahl und in den Einstellungen.
 - *Shorter and clearer hints on the first choice and in the settings.*
+- Schatztruhe, Hydrant, Fische und andere Deko haben Ränder in ihrer eigenen Farbe. Schwarz umrandet ist nur, was beim Spielen zählt, zum Beispiel Hindernisse.
+- *Treasure chest, hydrant, fish and other scenery have outlines in their own color. Only things that matter for playing, such as obstacles, are outlined in black.*
 
 ## [1.0.0] - 2026-12-29
 

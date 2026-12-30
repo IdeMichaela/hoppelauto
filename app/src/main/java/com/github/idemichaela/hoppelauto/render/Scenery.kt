@@ -11,6 +11,7 @@ import com.github.idemichaela.hoppelauto.model.World
 import com.github.idemichaela.hoppelauto.render.Pen.blossom
 import com.github.idemichaela.hoppelauto.render.Pen.box
 import com.github.idemichaela.hoppelauto.render.Pen.circle
+import com.github.idemichaela.hoppelauto.render.Pen.darker
 import com.github.idemichaela.hoppelauto.render.Pen.fill
 import com.github.idemichaela.hoppelauto.render.Pen.line
 import com.github.idemichaela.hoppelauto.render.Pen.noise
@@ -18,7 +19,10 @@ import com.github.idemichaela.hoppelauto.render.Pen.sprite
 import kotlin.math.floor
 import kotlin.math.sin
 
-/** Landschaft: Himmel, Hügel, Boden und Deko. */
+/**
+ * Landschaft: Himmel, Hügel, Boden und Deko. Ränder sind hier dunkler in der eigenen Farbe ([edge]). Schwarz umrandet
+ * ist nur, worauf es beim Spielen ankommt: Auto, Hindernisse, Münzen und Sammelsachen.
+ */
 object Scenery {
     /** Gewählte Landschaft. */
     var world = World.MEADOW
@@ -31,6 +35,13 @@ object Scenery {
     var shoal = 0
     private val skies = HashMap<Pair<World, Float>, Paint>()
     private val rect = RectF()
+
+    /** Randfarbe zu [color]. */
+    private fun edge(color: Int) = darker(color, 0.4f)
+
+    /** Kasten mit Rand in der eigenen Farbe. */
+    private fun softBox(c: Canvas, l: Float, t: Float, r: Float, b: Float, radius: Float, color: Int, outline: Float = 5f) =
+        box(c, l, t, r, b, radius, color, outline, edge(color))
 
     /** Himmel und Hügel. Je weiter weg, desto langsamer ziehen sie mit der Kamera [camX] vorbei. */
     fun backdrop(c: Canvas, w: Float, h: Float, camX: Float, time: Float) {
@@ -187,16 +198,16 @@ object Scenery {
             c.save()
             c.translate(x, 8f)
             c.rotate(angle)
-            box(c, -9f, 0f, 9f, 34f, 9f, 0xFF7CCB52.toInt())
+            softBox(c, -9f, 0f, 9f, 34f, 9f, 0xFF7CCB52.toInt())
             c.restore()
         }
         sprite(c, "turtle", -56f, -38f, 70f, 24f) {
-            circle(it, 50f, -4f, 14f, 0xFF7CCB52.toInt())
+            circle(it, 50f, -4f, 14f, 0xFF7CCB52.toInt(), ink = edge(0xFF7CCB52.toInt()))
             it.drawCircle(55f, -8f, 3.5f, fill(INK))
             rect.set(-46f, -34f, 42f, 46f)
             it.drawArc(rect, 180f, 180f, true, fill(0xFF3E9C57.toInt()))
             for (x in intArrayOf(-22, 0, 22)) it.drawCircle(x - 2f, -12f, 8f, fill(0xFF7CCB52.toInt()))
-            it.drawArc(rect, 180f, 180f, true, line(INK, 5f))
+            it.drawArc(rect, 180f, 180f, true, line(edge(0xFF3E9C57.toInt()), 5f))
         }
     }
 
@@ -216,7 +227,7 @@ object Scenery {
             path.quadTo(16f, 10f, 0f, 4f)
             path.quadTo(-16f, 10f, -32f, 4f)
             path.close()
-            Pen.shape(it, path, 0xFFD58BEB.toInt(), 5f)
+            Pen.shape(it, path, 0xFFD58BEB.toInt(), 5f, edge(0xFFD58BEB.toInt()))
             for (x in intArrayOf(-10, 10)) it.drawCircle(x.toFloat(), -10f, 3.5f, fill(INK))
             rect.set(-7f, -11f, 7f, 0f)
             it.drawArc(rect, 20f, 140f, false, line(INK, 3f))
@@ -236,13 +247,13 @@ object Scenery {
             path.lineTo(-50f, -20f)
             path.lineTo(-50f, 20f)
             path.close()
-            Pen.shape(it, path, color, 5f)
+            Pen.shape(it, path, color, 5f, edge(color))
             rect.set(-32f, -23f, 40f, 23f)
             it.drawOval(rect, fill(color))
-            it.drawOval(rect, line(INK, 5f))
+            it.drawOval(rect, line(edge(color), 5f))
             if (kind < 3) it.drawLine(-4f, -16f, -4f, 16f, line(WHITE, 8f))
             else for (x in intArrayOf(-16, -4, 8)) it.drawCircle(x.toFloat(), 4f - 8f * ((x + 16) / 12 % 2), 4f, fill(WHITE))
-            circle(it, 20f, -5f, 7f, WHITE, 3f)
+            circle(it, 20f, -5f, 7f, WHITE, 3f, edge(color))
             it.drawCircle(22f, -5f, 3f, fill(INK))
         }
         c.restore()
@@ -363,7 +374,7 @@ object Scenery {
             World.UNDERWATER -> when {
                 kind < 0.35f -> plant(c, "seaweed", -50f, -150f, 50f, ROOT + 12f, ::seaweed)
                 kind < 0.65f -> plant(c, "coral", -60f, -110f, 60f, 10f, ::coral)
-                kind < 0.88f -> plant(c, "starfish", -30f, -40f, 30f, 14f) { Pen.star(it, 0f, -10f, 23f, 0xFFFF8A5C.toInt(), 5f) }
+                kind < 0.88f -> plant(c, "starfish", -30f, -40f, 30f, 14f) { Pen.star(it, 0f, -10f, 23f, 0xFFFF8A5C.toInt(), 5f, edge(0xFFFF8A5C.toInt())) }
                 else -> plant(c, "chest", -46f, -70f, 46f, 10f, sink, ::chest)
             }
             World.CLOUDS -> when {
@@ -372,7 +383,7 @@ object Scenery {
                 kind < 0.8f -> plant(c, "drift", -68f, -40f, 68f, 18f, sink, ::drift)
                 else -> plant(c, "wand", -40f, -120f, 40f, 10f) {
                     it.drawLine(0f, 4f, 0f, -70f, line(0xFFB4A8D8.toInt(), 7f))
-                    Pen.star(it, 0f, -86f, 28f, 0xFFFFDC5E.toInt(), 5f)
+                    Pen.star(it, 0f, -86f, 28f, 0xFFFFDC5E.toInt(), 5f, edge(0xFFFFDC5E.toInt()))
                 }
             }
             else -> when {
@@ -425,11 +436,11 @@ object Scenery {
     }
 
     private fun chest(c: Canvas) {
-        box(c, -36f, -36f, 36f, 4f, 5f, 0xFFA8692F.toInt())
-        box(c, -36f, -60f, 36f, -32f, 14f, 0xFFC27E3C.toInt())
+        softBox(c, -36f, -36f, 36f, 4f, 5f, 0xFFA8692F.toInt())
+        softBox(c, -36f, -60f, 36f, -32f, 14f, 0xFFC27E3C.toInt())
         c.drawLine(-22f, -56f, -22f, 0f, line(GOLD, 7f))
         c.drawLine(22f, -56f, 22f, 0f, line(GOLD, 7f))
-        box(c, -8f, -42f, 8f, -24f, 3f, GOLD, 4f)
+        softBox(c, -8f, -42f, 8f, -24f, 3f, GOLD, 4f)
     }
 
     private fun rainbow(c: Canvas) {
@@ -443,7 +454,7 @@ object Scenery {
     }
 
     private fun fir(c: Canvas) {
-        box(c, -9f, -40f, 9f, 4f, 4f, 0xFF9A6539.toInt())
+        softBox(c, -9f, -40f, 9f, 4f, 4f, 0xFF9A6539.toInt())
         for ((y, w) in listOf(-20f to 62f, -68f to 50f, -114f to 36f)) {
             path.rewind()
             path.moveTo(-w, y)
@@ -468,9 +479,9 @@ object Scenery {
         c.drawLine(24f, -56f, 48f, -76f, line(0xFF7A4E2B.toInt(), 5f))
         circle(c, 0f, -26f, 32f, WHITE, 5f, ink)
         circle(c, 0f, -76f, 24f, WHITE, 5f, ink)
-        box(c, -20f, -60f, 20f, -50f, 5f, 0xFFE5382E.toInt(), 3f)
-        box(c, -17f, -124f, 17f, -98f, 3f, 0xFF45494D.toInt(), 4f)
-        c.drawLine(-25f, -97f, 25f, -97f, line(INK, 7f))
+        softBox(c, -20f, -60f, 20f, -50f, 5f, 0xFFE5382E.toInt(), 3f)
+        softBox(c, -17f, -124f, 17f, -98f, 3f, 0xFF6F7F9A.toInt(), 4f)
+        c.drawLine(-25f, -97f, 25f, -97f, line(edge(0xFF6F7F9A.toInt()), 7f))
         c.drawCircle(-8f, -82f, 3.5f, fill(INK))
         c.drawCircle(8f, -82f, 3.5f, fill(INK))
         c.drawLine(2f, -74f, 18f, -71f, line(0xFFFF8A2B.toInt(), 7f))
@@ -504,19 +515,19 @@ object Scenery {
     }
 
     private fun lamp(c: Canvas) {
-        for ((color, width) in listOf(INK to 15f, 0xFF6E7C8C.toInt() to 6f)) {
+        for ((color, width) in listOf(edge(0xFF6E7C8C.toInt()) to 15f, 0xFF6E7C8C.toInt() to 6f)) {
             c.drawLine(0f, 2f, 0f, -190f, line(color, width))
             c.drawLine(0f, -190f, 40f, -190f, line(color, width))
         }
-        box(c, 22f, -192f, 58f, -174f, 8f, 0xFFFFE98F.toInt(), 5f)
+        softBox(c, 22f, -192f, 58f, -174f, 8f, 0xFFFFE98F.toInt())
     }
 
     private fun hydrant(c: Canvas) {
         val red = 0xFFE5382E.toInt()
-        box(c, -26f, -42f, 26f, -28f, 5f, 0xFFFFC928.toInt())
-        box(c, -15f, -54f, 15f, 2f, 5f, red)
-        box(c, -20f, -4f, 20f, 6f, 3f, red)
-        box(c, -11f, -66f, 11f, -54f, 6f, red)
+        softBox(c, -26f, -42f, 26f, -28f, 5f, GOLD)
+        softBox(c, -15f, -54f, 15f, 2f, 5f, red)
+        softBox(c, -20f, -4f, 20f, 6f, 3f, red)
+        softBox(c, -11f, -66f, 11f, -54f, 6f, red)
     }
 
     /** Kleines Bild einer Landschaft für die Auswahl. */
@@ -556,7 +567,7 @@ object Scenery {
     private fun tree(c: Canvas) = tree(c, 0xFF67B441.toInt(), 0xFF8CCF5B.toInt(), 0xFF3C6E25.toInt())
 
     private fun tree(c: Canvas, leaf: Int, light: Int, ink: Int) {
-        box(c, -11f, -80f, 11f, 4f, 6f, 0xFF9A6539.toInt())
+        softBox(c, -11f, -80f, 11f, 4f, 6f, 0xFF9A6539.toInt())
         for (pass in 0..1) {
             val p = if (pass == 0) line(ink, 10f) else fill(leaf)
             c.drawCircle(-36f, -104f, 32f, p)
@@ -587,7 +598,7 @@ object Scenery {
 
     private fun flower(c: Canvas, x: Float, h: Float, color: Int) {
         c.drawLine(x, ROOT, x, -h, line(0xFF4B7F22.toInt(), 5f))
-        blossom(c, x, -h, 8f, color, 3f)
+        blossom(c, x, -h, 8f, color, 3f, edge(color))
     }
 
     /** Höhe der Wasseroberfläche in einer Schlucht. */

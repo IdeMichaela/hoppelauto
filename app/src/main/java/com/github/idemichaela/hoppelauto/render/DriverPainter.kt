@@ -7,6 +7,8 @@ import android.graphics.RectF
 import com.github.idemichaela.hoppelauto.model.Driver
 import com.github.idemichaela.hoppelauto.model.Hair
 import com.github.idemichaela.hoppelauto.model.Hat
+import com.github.idemichaela.hoppelauto.render.Pen.darker
+import com.github.idemichaela.hoppelauto.render.Pen.mix
 
 /** Zeichnet die Köpfe der Fahrer. Ursprung ist die Kopfmitte, Radius 17, Blick nach rechts. */
 object DriverPainter {
@@ -244,13 +246,6 @@ object DriverPainter {
     )
     private const val SKIN = 0xFFFFD9B0.toInt()
     private const val RIBBON = 0xFFFF6FAE.toInt()
-
-    private fun mix(a: Int, b: Int, share: Float): Int {
-        fun part(x: Int, y: Int) = (x + (y - x) * share).toInt()
-        return Color.rgb(part(Color.red(a), Color.red(b)), part(Color.green(a), Color.green(b)), part(Color.blue(a), Color.blue(b)))
-    }
-
-    private fun darker(color: Int) = mix(color, Color.BLACK, 0.3f)
 
     private fun isDark(color: Int) = Color.red(color) + Color.green(color) + Color.blue(color) < 240
 
