@@ -28,6 +28,7 @@ import com.github.idemichaela.hoppelauto.model.BonusTask
 import com.github.idemichaela.hoppelauto.model.CarColor
 import com.github.idemichaela.hoppelauto.model.World
 import com.github.idemichaela.hoppelauto.render.Controls
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -55,6 +56,12 @@ class GameTest : AndroidTest() {
         root = controller.get().findViewById<ViewGroup>(android.R.id.content).getChildAt(0) as ViewGroup
         game = root.getChildAt(0) as GameView
         resize(WIDTH, HEIGHT)
+    }
+
+    /** Sonst meldet sich noch laufende Musik-Berechnung erst im nächsten Test. */
+    @After
+    fun close() {
+        controller.pause().stop().destroy()
     }
 
     private fun resize(width: Int, height: Int) {
