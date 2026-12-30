@@ -5,10 +5,10 @@ Einträge auf Deutsch und Englisch. / Entries in German and English.
 
 ## [Unveröffentlicht / Unreleased]
 
-Nur Material für die Stores, das Spiel selbst ist unverändert. / Store material only, the game itself is unchanged.
-
 - Store-Eintrag mit Bildern für Tablets und zusätzlichen Hochformat-Bildern für Foldables.
 - *Store listing with pictures for tablets and additional portrait pictures for foldables.*
+- Propeller, Hubschrauber und die anderen drehenden Dach-Extras drehen sich bei voller Fahrt ruhiger.
+- *Propeller, helicopter and the other turning roof extras spin more calmly at full speed.*
 
 ## [1.0.0] - 2026-12-29
 

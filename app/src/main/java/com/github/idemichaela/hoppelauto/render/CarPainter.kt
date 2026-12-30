@@ -158,7 +158,10 @@ object CarPainter {
     /** Genaue Höhe vom Boden bis zum Dach, ohne Extra. */
     fun roofHeight(car: CarConfig) = axleHeight(car) - roofY(car)
 
-    /** Dach-Extra, steht mittig auf ([x], [y]) und ist etwa 60 hoch. */
+    /**
+     * Dach-Extra, steht mittig auf ([x], [y]) und ist etwa 60 hoch. Es dreht sich mit dem Weg [roll], bei voller Fahrt
+     * auf ebener Strecke höchstens gut dreimal in der Sekunde: Schneller flimmert es, und kleine Kinder können nicht mehr folgen.
+     */
     fun extra(c: Canvas, extra: Extra, x: Float, y: Float, s: Float, roll: Float = 0f) {
         c.save()
         c.translate(x, y)
@@ -177,13 +180,13 @@ object CarPainter {
             }
             Extra.PROPELLER -> {
                 c.drawLine(0f, 0f, 0f, -34f, Pen.line(INK, 9f))
-                rotor(c, -40f, 50f, roll / 30f, RED, GOLD, BLUE)
+                rotor(c, -40f, 50f, roll / 45f, RED, GOLD, BLUE)
             }
             Extra.PINWHEEL -> {
                 c.drawLine(0f, 0f, 0f, -36f, Pen.line(INK, 9f))
                 c.save()
                 c.translate(0f, -38f)
-                c.rotate(roll * 1.6f)
+                c.rotate(roll * 1.1f)
                 for (color in intArrayOf(RED, GOLD, BLUE, GREEN)) {
                     tmp.rewind()
                     tmp.moveTo(0f, 0f)
@@ -200,8 +203,8 @@ object CarPainter {
                 c.drawLine(0f, 0f, 0f, -18f, Pen.line(INK, 10f))
                 Pen.box(c, -14f, -8f, 14f, 0f, 3f, 0xFF7D868E.toInt(), 4f)
                 // Die Schüssel dreht sich um den Mast: von vorn sieht man hinein, von hinten auf den Rücken.
-                val front = cos(roll / 45f)
-                val side = sin(roll / 45f)
+                val front = cos(roll / 70f)
+                val side = sin(roll / 70f)
                 val w = 5f + 23f * kotlin.math.abs(front)
                 if (front <= 0f) receiver(c, side)
                 oval.set(-w - 5f * side, -66f, w - 5f * side, -16f)
@@ -270,11 +273,11 @@ object CarPainter {
                 c.drawLine(4f, -44f, 4f, -54f, Pen.line(INK, 6f))
                 c.save()
                 c.translate(4f, 0f)
-                rotor(c, -56f, 48f, roll / 30f, RED, BLUE)
+                rotor(c, -56f, 48f, roll / 45f, RED, BLUE)
                 c.restore()
                 c.save()
                 c.translate(-52f, -34f)
-                c.rotate(roll * 2.3f)
+                c.rotate(roll * 1.3f)
                 c.drawLine(0f, 0f, 0f, -13f, Pen.line(RED, 6f))
                 c.drawLine(0f, 0f, 0f, 13f, Pen.line(BLUE, 6f))
                 c.restore()
@@ -284,7 +287,7 @@ object CarPainter {
                 c.drawLine(-20f, 0f, 0f, -36f, Pen.line(INK, 7f))
                 c.drawLine(20f, 0f, 0f, -36f, Pen.line(INK, 7f))
                 val colors = intArrayOf(RED, GOLD, BLUE, GREEN, 0xFFF46BAF.toInt(), 0xFFFF8A2B.toInt())
-                val turn = roll / 60f
+                val turn = roll / 80f
                 c.drawCircle(0f, -38f, 25f, Pen.line(INK, 6f))
                 c.drawCircle(0f, -38f, 25f, Pen.line(WHITE, 2.5f))
                 for (i in colors.indices) {
@@ -302,7 +305,7 @@ object CarPainter {
             }
             Extra.CAROUSEL -> {
                 val colors = intArrayOf(RED, BLUE, GREEN, 0xFFFF8A2B.toInt(), 0xFF8E55D6.toInt())
-                val turn = roll / 45f
+                val turn = roll / 70f
                 Pen.box(c, -36f, -7f, 36f, 0f, 4f, 0xFFF46BAF.toInt(), 4f)
                 // Erst die Figuren hinten, dann der Mast, dann die vorderen.
                 for (near in listOf(false, true)) {

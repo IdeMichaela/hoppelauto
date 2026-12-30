@@ -135,7 +135,7 @@ class CarPainterTest : AndroidTest() {
         }
         val half = PI.toFloat()
         val turning = mapOf(
-            Extra.PROPELLER to 30f, Extra.HELICOPTER to 30f, Extra.RADAR to 45f, Extra.CAROUSEL to 45f, Extra.FERRIS_WHEEL to 60f, Extra.PINWHEEL to 36f,
+            Extra.PROPELLER to 45f, Extra.HELICOPTER to 45f, Extra.RADAR to 70f, Extra.CAROUSEL to 70f, Extra.FERRIS_WHEEL to 80f, Extra.PINWHEEL to 52f,
         )
         for ((extra, scale) in turning) {
             val before = extra(extra, 10f)
