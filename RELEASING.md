@@ -100,6 +100,15 @@ Weil jeder Store mit einem eigenen Schlüssel signiert, lässt sich die App nich
 
 ## Bilder für die Stores
 
+Nach Änderungen am Aussehen des Spiels alle Bilder außer dem Icon neu malen, ohne Gerät und in beiden Sprachen (dauert rund eine Minute):
+
+```bash
+./gradlew testDebugUnitTest --tests "*StorePicturesTest*" -PwritePictures
+```
+
+Die Szenen stehen in `StorePicturesTest.kt`. Strecke und Aufgaben sind zufällig, deshalb die Bilder vor dem Einchecken ansehen und bei Bedarf noch
+einmal malen.
+
 | Bild                                            | Größe                                              |
 |-------------------------------------------------|----------------------------------------------------|
 | `icon.png`                                      | 512 × 512                                          |
