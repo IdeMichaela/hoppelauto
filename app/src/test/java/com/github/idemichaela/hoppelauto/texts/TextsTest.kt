@@ -79,15 +79,17 @@ class TextsTest {
             }
             assertEquals(512 to 512, size("icon.png"))
             assertEquals(1024 to 500, size("featureGraphic.png"))
-            val shots = File(folder, "images/phoneScreenshots").list()!!
-            assertTrue("$folder: ${shots.size} Bilder", shots.size in 3..8)
-            for (shot in shots) assertEquals("$folder $shot", 1920 to 1080, size("phoneScreenshots/$shot"))
+            for ((kind, wanted) in mapOf("phoneScreenshots" to (1920 to 1080), "sevenInchScreenshots" to (2560 to 1440), "tenInchScreenshots" to (2560 to 1440))) {
+                val shots = File(folder, "images/$kind").list()!!
+                assertTrue("$folder $kind: ${shots.size} Bilder", shots.size in 3..8)
+                for (shot in shots) assertEquals("$folder $kind $shot", wanted, size("$kind/$shot"))
+            }
         }
     }
 
     @Test
     fun `pictures for foldables have the shapes Google Play asks for`() {
-        val shapes = mapOf("1x1" to 1f, "4x3" to 4f / 3f, "16x10" to 1.6f)
+        val shapes = mapOf("1x1" to 1f, "4x3" to 4f / 3f, "16x10" to 1.6f, "10x16" to 0.625f)
         for (locale in locales) {
             val shots = File("../fastlane/play-foldable/${locale.name}").listFiles()!!
             assertTrue("$locale: ${shots.size} Bilder", shots.size in 3..8)

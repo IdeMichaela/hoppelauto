@@ -2,12 +2,14 @@ package com.github.idemichaela.hoppelauto.data
 
 import android.content.Context
 import com.github.idemichaela.hoppelauto.AndroidTest
+import com.github.idemichaela.hoppelauto.model.Animal
 import com.github.idemichaela.hoppelauto.model.Body
 import com.github.idemichaela.hoppelauto.model.CarColor
 import com.github.idemichaela.hoppelauto.model.CarConfig
-import com.github.idemichaela.hoppelauto.model.Driver
 import com.github.idemichaela.hoppelauto.model.Hair
+import com.github.idemichaela.hoppelauto.model.Hairstyle
 import com.github.idemichaela.hoppelauto.model.Hat
+import com.github.idemichaela.hoppelauto.model.Skin
 import com.github.idemichaela.hoppelauto.model.Sticker
 import com.github.idemichaela.hoppelauto.model.Wheel
 import com.github.idemichaela.hoppelauto.model.World
@@ -36,7 +38,7 @@ class StoreTest : AndroidTest() {
 
     @Test
     fun `everything is still there after a restart`() {
-        val car = CarConfig(Body.JEEP, CarColor.PINK, Wheel.SPORT, Sticker.HEART, driver = Driver.LONG, hat = Hat.NONE, hair = Hair.WHITE)
+        val car = CarConfig(Body.JEEP, CarColor.PINK, Wheel.SPORT, Sticker.HEART, skin = Skin.BROWN, animal = Animal.CAT, hairstyle = Hairstyle.LONG, hat = Hat.NONE, hair = Hair.WHITE)
         reopen().apply {
             coins = 42
             language = "en"
@@ -78,7 +80,7 @@ class StoreTest : AndroidTest() {
     @Test
     fun `free parts never have to be bought`() {
         val store = reopen()
-        for (part in listOf(Body.PICKUP, CarColor.RED, Wheel.NORMAL, Driver.BALD, Hair.WHITE, World.MEADOW)) assertTrue("$part", store.isUnlocked(part))
+        for (part in listOf(Body.PICKUP, CarColor.RED, Wheel.NORMAL, Skin.BROWN, Hairstyle.BALD, Hair.WHITE, World.MEADOW)) assertTrue("$part", store.isUnlocked(part))
     }
 
     @Test
@@ -86,6 +88,17 @@ class StoreTest : AndroidTest() {
         context.getSharedPreferences("game", Context.MODE_PRIVATE).edit().putString("body", "SPACESHIP").putString("world", "").commit()
         assertEquals(Body.PICKUP, reopen().car.body)
         assertEquals(World.MEADOW, reopen().world)
+    }
+
+    @Test
+    fun `drivers from version 1_0_0 are kept`() {
+        val prefs = context.getSharedPreferences("game", Context.MODE_PRIVATE)
+        prefs.edit().putString("driver", "BRAID").putString("hair", "BLACK").putStringSet("bought", setOf("driver.BRAID", "driver.CAT")).commit()
+        assertEquals(CarConfig(hairstyle = Hairstyle.BRAID, hair = Hair.BLACK), reopen().car)
+        assertTrue(reopen().isUnlocked(Hairstyle.BRAID) && reopen().isUnlocked(Animal.CAT))
+        assertFalse(reopen().isUnlocked(Hairstyle.BUN) || reopen().isUnlocked(Animal.DOG))
+        prefs.edit().putString("driver", "CAT").commit()
+        assertEquals(CarConfig(animal = Animal.CAT, hair = Hair.BLACK), reopen().car)
     }
 
     @Test

@@ -2,6 +2,7 @@ package com.github.idemichaela.hoppelauto.render
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
@@ -146,16 +147,25 @@ object Pen {
         return ((h xor (h ushr 16)) and 0xFFFF) / 65536f
     }
 
-    fun blossom(c: Canvas, x: Float, y: Float, r: Float, color: Int, outline: Float) {
+    /** Mischt [share] von [b] in [a]. */
+    fun mix(a: Int, b: Int, share: Float): Int {
+        fun part(x: Int, y: Int) = (x + (y - x) * share).toInt()
+        return Color.rgb(part(Color.red(a), Color.red(b)), part(Color.green(a), Color.green(b)), part(Color.blue(a), Color.blue(b)))
+    }
+
+    /** Dieselbe Farbe dunkler, für Ränder. */
+    fun darker(color: Int, share: Float = 0.3f) = mix(color, Color.BLACK, share)
+
+    fun blossom(c: Canvas, x: Float, y: Float, r: Float, color: Int, outline: Float, ink: Int = INK) {
         for (pass in 0..1) for (i in 0 until 6) {
             val a = i * PI.toFloat() / 3
-            val p = if (pass == 0) line(INK, outline * 2) else fill(color)
+            val p = if (pass == 0) line(ink, outline * 2) else fill(color)
             c.drawCircle(x + cos(a) * r, y + sin(a) * r, r * 0.62f, p)
         }
         c.drawCircle(x, y, r * 0.65f, fill(GOLD))
     }
 
-    fun star(c: Canvas, x: Float, y: Float, r: Float, color: Int, outline: Float) {
+    fun star(c: Canvas, x: Float, y: Float, r: Float, color: Int, outline: Float, ink: Int = INK) {
         path.rewind()
         for (i in 0 until 10) {
             val a = -PI.toFloat() / 2 + i * PI.toFloat() / 5
@@ -163,7 +173,7 @@ object Pen {
             if (i == 0) path.moveTo(x + cos(a) * q, y + sin(a) * q) else path.lineTo(x + cos(a) * q, y + sin(a) * q)
         }
         path.close()
-        shape(c, path, color, outline)
+        shape(c, path, color, outline, ink)
     }
 
     /** Schleife mit dem Knoten bei ([x], [y]): zwei Schlaufen, innen in der Farbe [fold]. */

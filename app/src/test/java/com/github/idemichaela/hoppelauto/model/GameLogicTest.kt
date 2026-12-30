@@ -1,6 +1,7 @@
 package com.github.idemichaela.hoppelauto.model
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.random.Random
@@ -242,7 +243,7 @@ class GameLogicTest {
         var coins = 0
         m.press(1)
         repeat(60 * 60) { coins += m.update(dt).items.count { it.type == DriveModel.ItemType.COIN } }
-        val prices = (CarColor.entries + Body.entries + Wheel.entries + Sticker.entries + Extra.entries + World.entries + Driver.entries + Hat.entries + Hair.entries).map { it.price }.filter { it > 0 }
+        val prices = (CarColor.entries + Body.entries + Wheel.entries + Sticker.entries + Extra.entries + World.entries + Skin.entries + Animal.entries + Hairstyle.entries + Hat.entries + Hair.entries).map { it.price }.filter { it > 0 }
         assertTrue("$coins Münzen pro Minute", prices.min() > coins / 2)
         assertTrue("$coins Münzen pro Minute", prices.max() < coins * 13)
     }
@@ -421,15 +422,28 @@ class GameLogicTest {
     fun `heads and vehicles keep the chosen color but animals start in their own`() {
         val pink = CarConfig(color = CarColor.PINK, hair = Hair.PINK)
         for (body in Body.entries) assertEquals(CarColor.PINK, pink.with(body).color)
-        assertEquals(Hair.PINK, pink.with(Driver.BRAID).hair)
-        val duck = pink.with(Driver.DUCK)
+        assertEquals(Hair.PINK, pink.with(Hairstyle.BRAID).hair)
+        val duck = pink.with(Animal.DUCK)
         assertEquals(Hair.YELLOW, duck.hair)
         // Fellfarbe ändern lässt das Tier ein Tier bleiben, nochmal antippen lässt die Farbe in Ruhe.
         val blue = duck.with(Hair.BLUE)
-        assertEquals(Driver.DUCK, blue.driver)
-        assertEquals(Hair.BLUE, blue.with(Driver.DUCK).hair)
-        assertEquals(Hair.BROWN, duck.with(Driver.KID).hair)
-        for (driver in Driver.entries) assertEquals("$driver", 0, driver.typicalHair?.price ?: 0)
+        assertEquals(Animal.DUCK, blue.animal)
+        assertEquals(Hair.BLUE, blue.with(Animal.DUCK).hair)
+        assertEquals(Hair.BROWN, duck.with(Hairstyle.KID).hair)
+        for (animal in Animal.entries) assertEquals("$animal", 0, animal.typicalHair.price)
+    }
+
+    @Test
+    fun `a child comes back as it was before the animal`() {
+        val child = CarConfig(skin = Skin.BROWN, hairstyle = Hairstyle.CURLS)
+        assertTrue(child.has(Skin.BROWN) && child.has(Hairstyle.CURLS))
+        val dog = child.with(Animal.DOG)
+        assertTrue(dog.has(Animal.DOG))
+        assertFalse(dog.has(Skin.BROWN) || dog.has(Hairstyle.CURLS))
+        assertEquals(child, dog.with(Skin.BROWN))
+        // Eine Frisur auszusuchen holt das Kind zurück, denn Tiere haben keine.
+        assertEquals(child.copy(hairstyle = Hairstyle.LONG), dog.with(Hairstyle.LONG))
+        for (skin in Skin.entries) assertEquals("$skin", 0, skin.price)
     }
 
     @Test

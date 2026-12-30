@@ -28,6 +28,7 @@ import com.github.idemichaela.hoppelauto.model.BonusTask
 import com.github.idemichaela.hoppelauto.model.CarColor
 import com.github.idemichaela.hoppelauto.model.World
 import com.github.idemichaela.hoppelauto.render.Controls
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -55,6 +56,12 @@ class GameTest : AndroidTest() {
         root = controller.get().findViewById<ViewGroup>(android.R.id.content).getChildAt(0) as ViewGroup
         game = root.getChildAt(0) as GameView
         resize(WIDTH, HEIGHT)
+    }
+
+    /** Sonst meldet sich noch laufende Musik-Berechnung erst im nächsten Test. */
+    @After
+    fun close() {
+        controller.pause().stop().destroy()
     }
 
     private fun resize(width: Int, height: Int) {
@@ -100,6 +107,43 @@ class GameTest : AndroidTest() {
     }
 
     @Test
+    fun `the music of the chosen world plays on every screen`() {
+        // Beim allerersten Start ist das die Wiese.
+        play(0.1f)
+        assertEquals(World.MEADOW, game.sounds.tune)
+        openMenu()
+        assertEquals(World.MEADOW, game.sounds.tune)
+        press(R.string.garage)
+        assertEquals(World.MEADOW, game.sounds.tune)
+        // Anprobieren wechselt die Musik schon, ohne Kauf ist es danach wieder die alte.
+        while (game.targets.none { it.key == World.SNOW }) game.targets.last { it.key.toString().startsWith("tab") }.action!!.invoke()
+        game.targets.first { it.key == World.SNOW }.action!!.invoke()
+        play(0.1f)
+        assertEquals(World.MEADOW, store.world)
+        assertEquals(World.SNOW, game.sounds.tune)
+        press(R.string.to_menu)
+        assertEquals(World.MEADOW, game.sounds.tune)
+        press(R.string.garage)
+        store.world = World.SNOW
+        play(0.1f)
+        assertEquals(World.SNOW, game.sounds.tune)
+        press(R.string.to_menu)
+        assertEquals(World.SNOW, game.sounds.tune)
+        press(R.string.drive)
+        assertEquals(World.SNOW, game.sounds.tune)
+        store.music = false
+        play(0.1f)
+        assertEquals(null, game.sounds.tune)
+        store.music = true
+        play(0.1f)
+        assertEquals(World.SNOW, game.sounds.tune)
+        game.pause()
+        play(0.1f)
+        assertEquals(null, game.sounds.tune)
+        game.resume()
+    }
+
+    @Test
     fun `the language switch changes the texts`() {
         openMenu()
         assertNotNull(target("Fahren"))
@@ -142,6 +186,7 @@ class GameTest : AndroidTest() {
         press(R.string.jump)
         play(25f)
         assertNotNull(target(game.str(R.string.game_over)))
+        assertEquals(World.MEADOW, game.sounds.tune)
         press(R.string.again)
         assertEquals(null, target(game.str(R.string.game_over)))
         assertFalse(game.inMenu)
@@ -167,7 +212,7 @@ class GameTest : AndroidTest() {
         val tabs = game.list(R.array.garage_tabs)
         val lists = intArrayOf(
             R.array.bodies, R.array.car_colors, R.array.wheels, R.array.stickers, R.array.extras,
-            R.array.drivers, R.array.hair, R.array.hats, R.array.worlds,
+            R.array.heads, R.array.hairstyles, R.array.hair, R.array.hats, R.array.worlds,
         )
         for ((i, tab) in tabs.withIndex()) {
             // Reiter außerhalb des Bilds kommen beim Weiterblättern ins Bild.
@@ -519,7 +564,7 @@ class GameTest : AndroidTest() {
         val finger = PointF(area.centerX() * scale, (area.bottom + 24f) * scale)
         val car = store.car
         touch(MotionEvent.ACTION_DOWN, 0, finger)
-        while (game.targets.none { it.key == "tab8" && it.selected }) game.targets.last { it.key.toString().startsWith("tab") }.action!!.invoke()
+        while (game.targets.none { it.key == "tab9" && it.selected }) game.targets.last { it.key.toString().startsWith("tab") }.action!!.invoke()
         assertTrue(game.targets.any { it.key in World.entries })
         touch(MotionEvent.ACTION_UP, 0, finger)
         assertEquals(car, store.car)

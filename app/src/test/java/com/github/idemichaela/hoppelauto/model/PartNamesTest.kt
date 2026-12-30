@@ -8,8 +8,9 @@ import javax.xml.parsers.DocumentBuilderFactory
 /** Jedes Teil braucht in beiden Sprachen einen Namen zum Vorlesen. */
 class PartNamesTest {
     private val sizes = mapOf(
-        "garage_tabs" to 9, "bodies" to Body.entries.size, "car_colors" to CarColor.entries.size, "wheels" to Wheel.entries.size,
-        "stickers" to Sticker.entries.size, "extras" to Extra.entries.size, "drivers" to Driver.entries.size,
+        "garage_tabs" to 10, "bodies" to Body.entries.size, "car_colors" to CarColor.entries.size, "wheels" to Wheel.entries.size,
+        "stickers" to Sticker.entries.size, "extras" to Extra.entries.size, "heads" to Skin.entries.size + Animal.entries.size,
+        "hairstyles" to Hairstyle.entries.size,
         "hats" to Hat.entries.size, "hair" to Hair.entries.size, "worlds" to World.entries.size,
     )
 

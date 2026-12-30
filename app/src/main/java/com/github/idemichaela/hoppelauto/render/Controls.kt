@@ -22,16 +22,16 @@ object Controls {
     private val path = Path()
     private val clip = Path()
 
-    /** Zeigefinger, der tippt. */
-    fun hand(c: Canvas, x: Float, y: Float, time: Float) {
+    /** Zeigefinger in der Hautfarbe [skin], der tippt. */
+    fun hand(c: Canvas, x: Float, y: Float, skin: Int, time: Float) {
         val press = 0.5f + 0.5f * sin(time * 12f)
         c.drawCircle(x, y, 28f + 34f * press, line(0xDDFFFFFF.toInt(), 8f))
         c.save()
         c.translate(x, y + 16f * (1 - press))
         c.rotate(-18f)
-        box(c, -44f, 58f, 38f, 128f, 24f, 0xFFFFD9B0.toInt(), 6f)
-        box(c, -14f, 0f, 14f, 92f, 14f, 0xFFFFD9B0.toInt(), 6f)
-        c.drawRect(-11f, 62f, 11f, 98f, fill(0xFFFFD9B0.toInt()))
+        box(c, -44f, 58f, 38f, 128f, 24f, skin, 6f)
+        box(c, -14f, 0f, 14f, 92f, 14f, skin, 6f)
+        c.drawRect(-11f, 62f, 11f, 98f, fill(skin))
         c.restore()
     }
 
@@ -139,6 +139,17 @@ object Controls {
         path.close()
         shape(c, path, color)
         box(c, -14f, -2f, 14f, 14f, 3f, 0xFFC9D0D5.toInt())
+        c.restore()
+    }
+
+    /** Kamm, für die Frisuren. */
+    fun comb(c: Canvas, x: Float, y: Float) {
+        val color = 0xFF19B5B0.toInt()
+        c.save()
+        c.translate(x, y)
+        c.rotate(-22f)
+        for (i in 0..4) box(c, -36f + i * 15f, -12f, -24f + i * 15f, 30f, 5f, color)
+        box(c, -40f, -28f, 40f, -4f, 10f, color)
         c.restore()
     }
 

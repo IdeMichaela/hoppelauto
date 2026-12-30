@@ -82,7 +82,6 @@ class DriveScreen(game: GameView) : Screen(game) {
             game.sounds.play(Sound.GAME_OVER)
             over = GameOverCard(game, coins, null, delay = 0.7f) { game.open(DriveScreen(game)) }
         }
-        if (model.gameOver) game.sounds.musicOff() else game.sounds.music(store.world)
         effects.update(dt)
 
         val ease = (2.2f * dt).coerceAtMost(1f)

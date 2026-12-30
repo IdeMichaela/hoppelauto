@@ -4,9 +4,13 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Path
 import android.graphics.RectF
-import com.github.idemichaela.hoppelauto.model.Driver
-import com.github.idemichaela.hoppelauto.model.Hair
+import com.github.idemichaela.hoppelauto.model.Animal
+import com.github.idemichaela.hoppelauto.model.CarConfig
+import com.github.idemichaela.hoppelauto.model.Hairstyle
 import com.github.idemichaela.hoppelauto.model.Hat
+import com.github.idemichaela.hoppelauto.model.Part
+import com.github.idemichaela.hoppelauto.render.Pen.darker
+import com.github.idemichaela.hoppelauto.render.Pen.mix
 
 /** Zeichnet die Köpfe der Fahrer. Ursprung ist die Kopfmitte, Radius 17, Blick nach rechts. */
 object DriverPainter {
@@ -21,38 +25,40 @@ object DriverPainter {
         Hat.BEANIE, Hat.COWBOY, Hat.CHEF -> 31f
     }
 
-    /** Kopf von der Seite, die Mitte des Gesichts liegt bei [x], [y]. */
-    fun head(c: Canvas, driver: Driver, hat: Hat, hair: Hair, x: Float, y: Float, s: Float = 1f) {
+    /** Kopf des Fahrers von [car] von der Seite, die Mitte des Gesichts liegt bei [x], [y]. */
+    fun head(c: Canvas, car: CarConfig, x: Float, y: Float, s: Float = 1f, hat: Hat = car.hat) {
+        val hair = car.hair.argb
         c.save()
         c.translate(x, y)
         c.scale(s, s)
-        when (driver) {
-            Driver.HAMSTER -> hamster(c, hair.argb)
-            Driver.DOG -> dog(c, hair.argb)
-            Driver.DUCK -> duck(c, hair.argb)
-            Driver.CAT -> cat(c, hair.argb)
-            Driver.ROBOT -> robot(c, hair.argb)
-            else -> kid(c, driver, hair.argb, bare = hat == Hat.NONE || hat == Hat.BOW || hat == Hat.HEADPHONES)
+        when (car.animal) {
+            Animal.HAMSTER -> hamster(c, hair)
+            Animal.DOG -> dog(c, hair)
+            Animal.DUCK -> duck(c, hair)
+            Animal.CAT -> cat(c, hair)
+            Animal.ROBOT -> robot(c, hair)
+            null -> kid(c, car.hairstyle, car.skin.argb, hair, bare = hat == Hat.NONE || hat == Hat.BOW || hat == Hat.HEADPHONES)
         }
         hat(c, hat)
         c.restore()
     }
 
     /** Kopf ohne Mütze als Bild für die Werkstatt, samt Zopf oder Schnabel mittig auf ([x], [y]) mit der Kantenlänge [size]. */
-    fun icon(c: Canvas, driver: Driver, hair: Hair, x: Float, y: Float, size: Float) {
-        val (left, top, right, bottom) = when (driver) {
-            Driver.LONG -> listOf(-31f, -24f, 20f, 35f)
-            Driver.PONYTAIL -> listOf(-39f, -24f, 20f, 19f)
-            Driver.BRAID -> listOf(-23f, -24f, 20f, 42f)
-            Driver.DUCK -> listOf(-20f, -20f, 30f, 20f)
-            Driver.DOG -> listOf(-21f, -20f, 25f, 20f)
+    fun icon(c: Canvas, car: CarConfig, x: Float, y: Float, size: Float) {
+        val look: Part = car.animal ?: car.hairstyle
+        val (left, top, right, bottom) = when (look) {
+            Hairstyle.LONG -> listOf(-31f, -24f, 20f, 35f)
+            Hairstyle.PONYTAIL -> listOf(-39f, -24f, 20f, 19f)
+            Hairstyle.BRAID -> listOf(-23f, -24f, 20f, 42f)
+            Animal.DUCK -> listOf(-20f, -20f, 30f, 20f)
+            Animal.DOG -> listOf(-21f, -20f, 25f, 20f)
             else -> listOf(-23f, -26f, 21f, 20f)
         }
         val s = size * 0.88f / maxOf(right - left, bottom - top, 46f)
         c.save()
         c.translate(x - (left + right) / 2 * s, y - (top + bottom) / 2 * s)
         c.scale(s, s)
-        Pen.sprite(c, driver to hair, -48f, -34f, 36f, 48f, s) { head(it, driver, Hat.NONE, hair, 0f, 0f) }
+        Pen.sprite(c, Triple(look, car.skin, car.hair), -48f, -34f, 36f, 48f, s) { head(it, car, 0f, 0f, hat = Hat.NONE) }
         c.restore()
     }
 
@@ -79,10 +85,10 @@ object DriverPainter {
     }
 
     /** Kind mit Frisur. [bare]: Nichts verdeckt die Haare oben, sonst schauen sie nur unter der Mütze hervor. */
-    private fun kid(c: Canvas, style: Driver, hair: Int, bare: Boolean) {
+    private fun kid(c: Canvas, style: Hairstyle, skin: Int, hair: Int, bare: Boolean) {
         // Hinter dem Kopf
         when (style) {
-            Driver.LONG -> {
+            Hairstyle.LONG -> {
                 path.rewind()
                 if (bare) {
                     path.moveTo(2f, -21f)
@@ -97,7 +103,7 @@ object DriverPainter {
                 path.close()
                 strands(c, hair)
             }
-            Driver.PONYTAIL -> {
+            Hairstyle.PONYTAIL -> {
                 val y = if (bare) 0f else 9f
                 path.rewind()
                 path.moveTo(-12f, -14f + y)
@@ -107,29 +113,32 @@ object DriverPainter {
                 path.close()
                 strands(c, hair)
             }
-            Driver.BUN -> if (bare) lock(c, -14f, -17f, 8f, hair) else lock(c, -21f, 5f, 7f, hair)
-            Driver.KID, Driver.SPIKY -> if (!bare) {
+            Hairstyle.BUN -> if (bare) lock(c, -14f, -17f, 8f, hair) else lock(c, -21f, 5f, 7f, hair)
+            Hairstyle.KID, Hairstyle.SPIKY -> if (!bare) {
                 oval.set(-21f, -10f, -4f, 13f)
                 c.drawOval(oval, Pen.fill(hair))
                 c.drawOval(oval, Pen.line(darker(hair), 2f))
             }
             else -> Unit
         }
-        Pen.circle(c, 0f, 0f, 17f, SKIN, 4f)
+        Pen.circle(c, 0f, 0f, 17f, skin, 4f)
         // Vor dem Kopf
         when (style) {
-            // Ohne Haare zeigt die Augenbraue die Farbe.
-            Driver.BALD -> c.drawLine(5f, -2.5f, 13f, -3.5f, Pen.line(hair, 3f))
-            Driver.KID -> if (bare) shortHair(c, hair) else sideHair(c, hair)
-            Driver.SPIKY -> if (bare) spikes(c, hair) else sideHair(c, hair)
-            Driver.CURLS -> curls(c, hair, bare)
-            Driver.LONG -> if (bare) longFront(c, hair) else sideHair(c, hair)
+            // Ohne Haare zeigt die Augenbraue die Farbe, mit Rand auch auf ähnlicher Haut.
+            Hairstyle.BALD -> {
+                c.drawLine(5f, -3f, 13f, -4f, Pen.line(darker(hair), 5f))
+                c.drawLine(5f, -3f, 13f, -4f, Pen.line(hair, 2.6f))
+            }
+            Hairstyle.KID -> if (bare) shortHair(c, hair) else sideHair(c, hair)
+            Hairstyle.SPIKY -> if (bare) spikes(c, hair) else sideHair(c, hair)
+            Hairstyle.CURLS -> curls(c, hair, bare)
+            Hairstyle.LONG -> if (bare) longFront(c, hair) else sideHair(c, hair)
             else -> if (bare) combedBack(c, hair) else sideHair(c, hair)
         }
         when (style) {
-            Driver.PONYTAIL -> Pen.circle(c, -18f, if (bare) -9f else 0f, 3.5f, RIBBON, 2.5f)
-            Driver.BUN -> if (bare) Pen.circle(c, -10f, -13f, 2.5f, RIBBON, 2f)
-            Driver.BRAID -> {
+            Hairstyle.PONYTAIL -> Pen.circle(c, -18f, if (bare) -9f else 0f, 3.5f, RIBBON, 2.5f)
+            Hairstyle.BUN -> if (bare) Pen.circle(c, -10f, -13f, 2.5f, RIBBON, 2f)
+            Hairstyle.BRAID -> {
                 lock(c, -13f, 9f, 6.5f, hair)
                 lock(c, -15f, 18f, 6f, hair)
                 lock(c, -16f, 26f, 5.5f, hair)
@@ -242,15 +251,7 @@ object DriverPainter {
     private val CURLS = floatArrayOf(
         15f, -12f, 5.5f, 8f, -17f, 7f, -1f, -18f, 8f, -10f, -14f, 8f, -17f, -7f, 7.5f, -3f, -11f, 6f, -11f, -4f, 6f, -20f, 3f, 6.5f, -15f, 11f, 6f, -13f, 4f, 5f,
     )
-    private const val SKIN = 0xFFFFD9B0.toInt()
     private const val RIBBON = 0xFFFF6FAE.toInt()
-
-    private fun mix(a: Int, b: Int, share: Float): Int {
-        fun part(x: Int, y: Int) = (x + (y - x) * share).toInt()
-        return Color.rgb(part(Color.red(a), Color.red(b)), part(Color.green(a), Color.green(b)), part(Color.blue(a), Color.blue(b)))
-    }
-
-    private fun darker(color: Int) = mix(color, Color.BLACK, 0.3f)
 
     private fun isDark(color: Int) = Color.red(color) + Color.green(color) + Color.blue(color) < 240
 

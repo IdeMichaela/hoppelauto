@@ -17,15 +17,16 @@
     <string name="close">Schließen</string>
     <string name="game_over">Fahrt vorbei</string>
     <string name="mode_title">Wie willst du spielen?</string>
-    <string name="mode_endless">Endlos</string>
+    <string name="mode_endless">Ohne Ende</string>
     <string name="mode_endless_hint">Nach einem Unfall geht es weiter</string>
     <string name="mode_ending">Mit Ende</string>
     <string name="mode_ending_hint">Nach einem Unfall ist die Fahrt vorbei</string>
-    <string name="mode_later">Für die Kleinsten passt „Endlos“. Später änderbar über den Info-Knopf.</string>
+    <string name="mode_later">Für die Kleinsten passt „Ohne Ende“. Das lässt sich später über den Info-Knopf ändern.</string>
     <string name="parents_title">Für Eltern</string>
     <string name="sound">Soundeffekte</string>
+    <string name="sound_hint">Geräusche beim Fahren, Springen und Münzensammeln.</string>
     <string name="music">Musik</string>
-    <string name="music_hint">Leise Musik beim Fahren und Springen, jede Landschaft hat ihre eigene.</string>
+    <string name="music_hint">Leise Musik im Hintergrund.</string>
     <string name="testing">Zum Testen (nur Debug-Version)</string>
     <string name="unlock_all">Alles freischalten</string>
     <string name="unlock_all_warning">Alle Teile und Landschaften gelten dann als gekauft. Rückgängig machen lässt sich das nur, indem du den Spielstand zurücksetzt.</string>
@@ -34,7 +35,7 @@
     <string name="cancel">Abbrechen</string>
     <string name="settings">Einstellungen</string>
     <string name="bonus">Bonus-Aufgaben</string>
-    <string name="bonus_hint">Ein: Ab und zu kommt eine kleine Aufgabe wie „Sammle 3 blaue Sterne“. Aus: nur Fahren und Springen, ohne Sterne, Luftballons und andere Sammelsachen.</string>
+    <string name="bonus_hint">Ein: Ab und zu kommt eine kleine Aufgabe wie „Sammle 3 blaue Sterne“. Aus: nur Fahren und Springen.</string>
     <string name="to_menu">Zum Menü</string>
     <string name="again">Nochmal</string>
     <string name="forward">Vorwärts fahren</string>
@@ -50,7 +51,7 @@
     </plurals>
     <string name="more">Weitere zeigen</string>
     <string name="less">Vorherige zeigen</string>
-    <string name="endless">Endlos spielen</string>
+    <string name="endless">Ohne Ende spielen</string>
     <string name="endless_hint">Ein: Das Spiel endet nie, Fehler sind nicht schlimm; gut für die Kleinsten. Aus, für Größere: Bei leerem Tank, Überschlag, Zusammenstoß oder Sturz ist die Fahrt vorbei.</string>
     <string name="imprint">Impressum</string>
     <string name="imprint_html"><![CDATA[
@@ -70,7 +71,7 @@
     <string name="accessibility">Barrierefreiheit</string>
     <string name="accessibility_html"><![CDATA[
         <p>Hoppelauto soll für möglichst viele Kinder und Eltern nutzbar sein. Diese Erklärung ist freiwillig und beruht auf einer Selbsteinschätzung vom Dezember 2026.</p>
-        <p><b>Das geht:</b><br>• Startseite, Garage, Einstellungen, Impressum und Datenschutzerklärung haben Beschriftungen für Vorlesehilfen (TalkBack) und Schaltersteuerung.<br>• Alles lässt sich auch mit Tastatur oder Spielcontroller bedienen.<br>• Diese Seite folgt der in Android eingestellten Schriftgröße.<br>• Spielen geht ohne Lesen, ohne Ton und ohne Zeitdruck („Endlos spielen“).<br>• Leicht verwechselbare Farben stehen sich in Aufgaben nie gegenüber.</p>
+        <p><b>Das geht:</b><br>• Startseite, Garage, Einstellungen, Impressum und Datenschutzerklärung haben Beschriftungen für Vorlesehilfen (TalkBack) und Schaltersteuerung.<br>• Alles lässt sich auch mit Tastatur oder Spielcontroller bedienen.<br>• Diese Seite folgt der in Android eingestellten Schriftgröße.<br>• Spielen geht ohne Lesen, ohne Ton und ohne Zeitdruck („Ohne Ende spielen“).<br>• Leicht verwechselbare Farben stehen sich in Aufgaben nie gegenüber.</p>
         <p><b>Das geht nicht:</b><br>• Fahren und Springen muss man sehen können. Blind sind sie nicht sinnvoll spielbar.<br>• Texte im Spiel selbst wachsen nicht mit der Schriftgröße von Android.<br>• Der Lizenztext der Bibliotheken ist nur auf Englisch verfügbar.</p>
         <p>Du stößt auf eine Barriere? Schreib mir, die E-Mail-Adresse steht oben im Impressum.</p>
     ]]></string>

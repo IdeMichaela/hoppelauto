@@ -6,7 +6,8 @@
         <item>Reifen</item>
         <item>Aufkleber</item>
         <item>Dach-Extra</item>
-        <item>Kopf und Frisur</item>
+        <item>Kopf</item>
+        <item>Frisur</item>
         <item>Haar- und Fellfarbe</item>
         <item>Mütze</item>
         <item>Landschaft</item>
@@ -83,20 +84,26 @@
         <item>Karussell</item>
         <item>Krone</item>
     </string-array>
-    <string-array name="drivers">
-        <item>Kind mit kurzen Haaren</item>
-        <item>Kind ohne Haare</item>
-        <item>Kind mit langen Haaren</item>
-        <item>Kind mit Pferdeschwanz</item>
-        <item>Kind mit geflochtenem Zopf</item>
-        <item>Kind mit Dutt</item>
-        <item>Kind mit Locken</item>
-        <item>Kind mit Igelfrisur</item>
+    <string-array name="heads">
+        <item>Kind mit sehr heller Haut</item>
+        <item>Kind mit heller Haut</item>
+        <item>Kind mit hellbrauner Haut</item>
+        <item>Kind mit brauner Haut</item>
         <item>Hamster</item>
         <item>Hund</item>
         <item>Ente</item>
         <item>Katze</item>
         <item>Roboter</item>
+    </string-array>
+    <string-array name="hairstyles">
+        <item>Kurze Haare</item>
+        <item>Ohne Haare</item>
+        <item>Lange Haare</item>
+        <item>Pferdeschwanz</item>
+        <item>Geflochtener Zopf</item>
+        <item>Dutt</item>
+        <item>Locken</item>
+        <item>Igelfrisur</item>
     </string-array>
     <string-array name="hats">
         <item>Helm</item>

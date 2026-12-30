@@ -9,7 +9,13 @@ Texte und Bilder liegen einmal unter `fastlane/metadata/android` und gelten für
 2. In `CHANGELOG.md` den Abschnitt „Unveröffentlicht“ in die neue Version umbenennen, mit Datum.
 3. Kurzfassung nach `fastlane/metadata/android/{de-DE,en-US}/changelogs/<versionCode>.txt`, höchstens 500 Zeichen.
 4. `./gradlew testDebugUnitTest lintDebug assembleRelease bundleRelease`
-5. `development` in `main` übernehmen und hochladen. Auf GitHub unter Actions prüfen, ob CI durchläuft, sonst dort von Hand starten.
+5. `development` hochladen. Auf GitHub unter Actions prüfen, ob CI durchläuft, sonst dort von Hand starten. Dann als einen Commit in `main` übernehmen
+   und `main` zurück nach `development` holen, sonst gibt es bei der nächsten Version Konflikte:
+
+   ```bash
+   git switch main && git merge --squash development && git commit -m "Version <versionName>" && git push
+   git switch development && git merge main && git push
+   ```
 6. Auf `main` das Tag `v<versionName>` setzen und hochladen. Ein veröffentlichtes Tag nie mehr ändern, lieber eine neue Version machen.
 7. Erst jetzt aus genau diesem Stand das App Bundle für Google Play und die APK für GitHub bauen und signieren.
 8. Auf GitHub ein Release zum Tag anlegen und die signierte APK als `hoppelauto-<versionName>.apk` anhängen. Fertige Dateien gehören nie ins Repository.
@@ -100,14 +106,25 @@ Weil jeder Store mit einem eigenen Schlüssel signiert, lässt sich die App nich
 
 ## Bilder für die Stores
 
-| Bild                                   | Größe                                 |
-|----------------------------------------|---------------------------------------|
-| `icon.png`                             | 512 × 512                             |
-| `featureGraphic.png`                   | 1024 × 500                            |
-| `phoneScreenshots/1.png` bis `8.png`   | 1920 × 1080 (16:9)                    |
-| `play-foldable`: `1x1`, `4x3`, `16x10` | 2048 × 2048, 2048 × 1536, 1920 × 1200 |
+Nach Änderungen am Aussehen des Spiels alle Bilder außer dem Icon neu malen, ohne Gerät und in beiden Sprachen (dauert rund eine Minute):
 
-Bilder für aufgeklappte Foldables liegen in `fastlane/play-foldable`, mit dem Seitenverhältnis im Namen. fastlane kennt diese Art noch nicht, sie
+```bash
+./gradlew testDebugUnitTest --tests "*StorePicturesTest*" -PwritePictures
+```
+
+Die Szenen stehen in `StorePicturesTest.kt`. Strecke und Aufgaben sind zufällig, deshalb die Bilder vor dem Einchecken ansehen und bei Bedarf noch
+einmal malen.
+
+| Bild                                            | Größe                                              |
+|-------------------------------------------------|----------------------------------------------------|
+| `icon.png`                                      | 512 × 512                                          |
+| `featureGraphic.png`                            | 1024 × 500                                         |
+| `phoneScreenshots/1.png` bis `8.png`            | 1920 × 1080 (16:9)                                 |
+| `sevenInchScreenshots`, `tenInchScreenshots`    | 2560 × 1440 (16:9), beide Ordner gleich            |
+| `play-foldable`: `1x1`, `4x3`, `16x10`, `10x16` | 2048 × 2048, 2048 × 1536, 1920 × 1200, 1200 × 1920 |
+
+Bilder für Foldables liegen in `fastlane/play-foldable`, mit dem Seitenverhältnis im Namen. Die Play Console verlangt sie aufgeklappt in 1:1 und 4:3 und
+zugeklappt hochkant in 10:16. fastlane kennt diese Art noch nicht, sie
 werden in der Play Console von Hand hochgeladen. Ab April 2027 verlangt Google davon mindestens drei, bei Spielen je eines in 1:1, 4:3 und 16:10.
 Ab August 2027 müssen Spiele außerdem auf großen Bildschirmen in jeder Fensterform gut laufen
 ([Ankündigung](https://developer.android.com/blog/posts/elevating-game-quality-foldables-large-screens-google-play)).

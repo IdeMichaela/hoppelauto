@@ -3,15 +3,17 @@ package com.github.idemichaela.hoppelauto.render
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import com.github.idemichaela.hoppelauto.AndroidTest
+import com.github.idemichaela.hoppelauto.model.Animal
 import com.github.idemichaela.hoppelauto.model.Body
 import com.github.idemichaela.hoppelauto.model.CarColor
 import com.github.idemichaela.hoppelauto.model.CarConfig
 import com.github.idemichaela.hoppelauto.model.DriveModel
-import com.github.idemichaela.hoppelauto.model.Driver
 import com.github.idemichaela.hoppelauto.model.Extra
 import com.github.idemichaela.hoppelauto.model.Hair
+import com.github.idemichaela.hoppelauto.model.Hairstyle
 import com.github.idemichaela.hoppelauto.model.Hat
 import com.github.idemichaela.hoppelauto.model.Part
+import com.github.idemichaela.hoppelauto.model.Skin
 import com.github.idemichaela.hoppelauto.model.Sticker
 import com.github.idemichaela.hoppelauto.model.Wheel
 import com.github.idemichaela.hoppelauto.model.World
@@ -21,6 +23,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.pow
 
 /** Autos werden als fertige Bilder gemerkt. Diese Tests merken, wenn dabei ein altes Bild stehen bleibt. */
 class CarPainterTest : AndroidTest() {
@@ -51,8 +54,19 @@ class CarPainterTest : AndroidTest() {
         assertAllDifferent(Sticker.entries)
         assertAllDifferent(Extra.entries)
         assertAllDifferent(Hat.entries)
-        assertAllDifferent(Driver.entries, CarConfig(hat = Hat.NONE))
-        assertAllDifferent(Hair.entries, CarConfig(hat = Hat.NONE))
+        assertAllDifferent(Skin.entries + Animal.entries, CarConfig(hat = Hat.NONE))
+        assertAllDifferent(Hairstyle.entries, CarConfig(hat = Hat.NONE))
+        for (skin in Skin.entries) assertAllDifferent(Hair.entries, CarConfig(skin = skin, hat = Hat.NONE))
+    }
+
+    @Test
+    fun `eye and mouth are easy to see on every skin`() {
+        fun light(color: Int): Double {
+            fun part(shift: Int) = ((color shr shift and 0xFF) / 255.0).let { if (it <= 0.04045) it / 12.92 else ((it + 0.055) / 1.055).pow(2.4) }
+            return 0.2126 * part(16) + 0.7152 * part(8) + 0.0722 * part(0)
+        }
+        // 3 : 1 verlangen die WCAG für Grafik.
+        for (skin in Skin.entries) assertTrue("$skin", (light(skin.argb) + 0.05) / (light(INK) + 0.05) > 3.5)
     }
 
     @Test
@@ -135,7 +149,7 @@ class CarPainterTest : AndroidTest() {
         }
         val half = PI.toFloat()
         val turning = mapOf(
-            Extra.PROPELLER to 30f, Extra.HELICOPTER to 30f, Extra.RADAR to 45f, Extra.CAROUSEL to 45f, Extra.FERRIS_WHEEL to 60f, Extra.PINWHEEL to 36f,
+            Extra.PROPELLER to 45f, Extra.HELICOPTER to 45f, Extra.RADAR to 70f, Extra.CAROUSEL to 70f, Extra.FERRIS_WHEEL to 80f, Extra.PINWHEEL to 52f,
         )
         for ((extra, scale) in turning) {
             val before = extra(extra, 10f)

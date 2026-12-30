@@ -1,0 +1,7 @@
+New in 1.1.0:
+* four skin colors for the children at the wheel, all free
+* hairstyles have their own tab in the garage
+* the music of the world plays everywhere and without breaks
+* scenery has outlines in its own color: only things that matter for playing are outlined in black
+* propeller and helicopter on the roof spin more calmly
+* clearer texts on the first choice and in the settings

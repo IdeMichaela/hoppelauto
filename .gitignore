@@ -3,7 +3,7 @@ build/
 .gradle/
 .kotlin/
 captures/
-app/release/
+app/release*/
 *.apk
 *.aab
 

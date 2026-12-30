@@ -9,7 +9,7 @@ Hoppelauto soll für möglichst viele Kinder und Eltern nutzbar sein. Diese Erkl
 - Startseite, Garage, Einstellungen, Impressum und Datenschutzerklärung haben Beschriftungen für Vorlesehilfen (TalkBack) und Schaltersteuerung.
 - Alles lässt sich auch mit Tastatur oder Spielcontroller bedienen.
 - Diese Seite folgt der in Android eingestellten Schriftgröße.
-- Spielen geht ohne Lesen, ohne Ton und ohne Zeitdruck („Endlos spielen“).
+- Spielen geht ohne Lesen, ohne Ton und ohne Zeitdruck („Ohne Ende spielen“).
 - Leicht verwechselbare Farben stehen sich in Aufgaben nie gegenüber.
 
 **Das geht nicht:**

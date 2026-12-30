@@ -17,8 +17,8 @@ android {
         applicationId = "com.github.idemichaela.hoppelauto"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
     }
 
     buildTypes {
@@ -54,6 +54,8 @@ android {
                 it.maxParallelForks = 2
                 // Mit -PwriteMusic schreibt MusicTest die Hörbeispiele im Ordner musik neu.
                 if (providers.gradleProperty("writeMusic").isPresent) it.systemProperty("writeMusic", "true")
+                // Mit -PwritePictures malt StorePicturesTest die Bilder für die Stores neu.
+                if (providers.gradleProperty("writePictures").isPresent) it.systemProperty("writePictures", "true")
                 // TextsTest liest auch diese Dateien; ohne Angabe überspringt Gradle den Test, wenn nur sie sich ändern.
                 it.inputs.files(rootProject.fileTree("fastlane") { include("metadata/**", "play-foldable/**") }, rootProject.fileTree(".") { include("*.md") })
                     .withPropertyName("storeTexts").withPathSensitivity(PathSensitivity.RELATIVE)

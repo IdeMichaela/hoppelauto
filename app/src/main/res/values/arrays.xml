@@ -6,7 +6,8 @@
         <item>Wheels</item>
         <item>Sticker</item>
         <item>Roof decoration</item>
-        <item>Head and hairstyle</item>
+        <item>Head</item>
+        <item>Hairstyle</item>
         <item>Hair and fur color</item>
         <item>Hat</item>
         <item>World</item>
@@ -83,20 +84,26 @@
         <item>Merry-go-round</item>
         <item>Crown</item>
     </string-array>
-    <string-array name="drivers">
-        <item>Child with short hair</item>
-        <item>Child without hair</item>
-        <item>Child with long hair</item>
-        <item>Child with a ponytail</item>
-        <item>Child with a braid</item>
-        <item>Child with a bun</item>
-        <item>Child with curls</item>
-        <item>Child with spiky hair</item>
+    <string-array name="heads">
+        <item>Child with very light skin</item>
+        <item>Child with light skin</item>
+        <item>Child with light brown skin</item>
+        <item>Child with brown skin</item>
         <item>Hamster</item>
         <item>Dog</item>
         <item>Duck</item>
         <item>Cat</item>
         <item>Robot</item>
+    </string-array>
+    <string-array name="hairstyles">
+        <item>Short hair</item>
+        <item>No hair</item>
+        <item>Long hair</item>
+        <item>Ponytail</item>
+        <item>Braid</item>
+        <item>Bun</item>
+        <item>Curls</item>
+        <item>Spiky hair</item>
     </string-array>
     <string-array name="hats">
         <item>Helmet</item>

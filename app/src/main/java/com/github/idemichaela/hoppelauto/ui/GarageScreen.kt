@@ -4,14 +4,16 @@ import android.graphics.Canvas
 import android.graphics.RectF
 import android.os.SystemClock
 import com.github.idemichaela.hoppelauto.R
+import com.github.idemichaela.hoppelauto.model.Animal
 import com.github.idemichaela.hoppelauto.model.Body
 import com.github.idemichaela.hoppelauto.model.CarColor
 import com.github.idemichaela.hoppelauto.model.CarConfig
-import com.github.idemichaela.hoppelauto.model.Driver
 import com.github.idemichaela.hoppelauto.model.Extra
 import com.github.idemichaela.hoppelauto.model.Hair
+import com.github.idemichaela.hoppelauto.model.Hairstyle
 import com.github.idemichaela.hoppelauto.model.Hat
 import com.github.idemichaela.hoppelauto.model.Part
+import com.github.idemichaela.hoppelauto.model.Skin
 import com.github.idemichaela.hoppelauto.model.Sticker
 import com.github.idemichaela.hoppelauto.model.Wheel
 import com.github.idemichaela.hoppelauto.model.World
@@ -34,12 +36,12 @@ import kotlin.math.sin
 class GarageScreen(game: GameView) : Screen(game) {
     private val tabs: List<List<Part>> = listOf(
         Body.entries, CarColor.entries, Wheel.entries, Sticker.entries, Extra.entries,
-        Driver.entries, Hair.entries, Hat.entries, World.entries,
+        Skin.entries + Animal.entries, Hairstyle.entries, Hair.entries, Hat.entries, World.entries,
     )
     /** Namen der Teile zum Vorlesen, gleiche Reihenfolge wie [tabs]. */
     private val names = listOf(
         R.array.bodies, R.array.car_colors, R.array.wheels, R.array.stickers, R.array.extras,
-        R.array.drivers, R.array.hair, R.array.hats, R.array.worlds,
+        R.array.heads, R.array.hairstyles, R.array.hair, R.array.hats, R.array.worlds,
     )
     private var tab = 0
     private val tabAreas = List(tabs.size) { RectF() }
@@ -79,6 +81,9 @@ class GarageScreen(game: GameView) : Screen(game) {
     private var trying: Part? = null
     private val shownCar get() = trying?.let { store.car.with(it) } ?: store.car
     private var shake = 0f
+
+    /** Auch eine Landschaft, die nur anprobiert wird, ist gleich zu sehen und zu hören. */
+    override val music get() = trying as? World ?: store.world
 
     init {
         openTab(0)
@@ -177,11 +182,7 @@ class GarageScreen(game: GameView) : Screen(game) {
             return list
         }
 
-    private fun isSelected(part: Part): Boolean {
-        val car = store.car
-        return part == car.color || part == car.body || part == car.wheel || part == car.sticker || part == car.extra || part == store.world ||
-            part == car.driver || part == car.hat || part == car.hair
-    }
+    private fun isSelected(part: Part) = part == store.world || store.car.has(part)
 
     override fun update(dt: Float) {
         super.update(dt)
@@ -206,7 +207,7 @@ class GarageScreen(game: GameView) : Screen(game) {
 
     override fun draw(c: Canvas) {
         layout()
-        Scenery.world = trying as? World ?: store.world
+        Scenery.world = music
         val w = game.vw
         val h = game.vh
         Scenery.backdrop(c, w, h, 0f, time)
@@ -260,10 +261,11 @@ class GarageScreen(game: GameView) : Screen(game) {
             2 -> CarPainter.wheel(c, store.car.wheel, x, y, 34f, time * 40f)
             3 -> Pen.star(c, x, y + 3f, 36f, GOLD, 5f)
             4 -> CarPainter.extra(c, if (store.car.extra == Extra.NONE) Extra.CROWN else store.car.extra, x, y + 26f, 0.95f, time * 60f)
-            5 -> DriverPainter.icon(c, store.car.driver, store.car.hair, x, y, 94f)
-            6 -> Controls.brush(c, x, y, store.car.hair.argb)
-            7 -> hat(c, if (store.car.hat == Hat.NONE) Hat.CAP else store.car.hat, x, y, 1.6f)
-            8 -> Scenery.preview(c, store.world, RectF(r.left + 9f, r.top + 20f, r.right - 9f, r.bottom - 20f))
+            5 -> DriverPainter.icon(c, store.car, x, y, 94f)
+            6 -> Controls.comb(c, x, y)
+            7 -> Controls.brush(c, x, y, store.car.hair.argb)
+            8 -> hat(c, if (store.car.hat == Hat.NONE) Hat.CAP else store.car.hat, x, y, 1.6f)
+            9 -> Scenery.preview(c, store.world, RectF(r.left + 9f, r.top + 20f, r.right - 9f, r.bottom - 20f))
         }
     }
 
@@ -321,9 +323,8 @@ class GarageScreen(game: GameView) : Screen(game) {
             is Wheel -> CarPainter.wheel(c, part, x, area.centerY(), size * 0.38f, 0f)
             is Sticker -> if (part == Sticker.NONE) nothing(c, x, area.centerY(), size) else CarPainter.sticker(c, part, x, area.centerY(), size / 72f)
             is Extra -> if (part == Extra.NONE) nothing(c, x, area.centerY(), size) else CarPainter.extra(c, part, x, area.centerY() + size * if (part == Extra.SURFBOARD) 0.15f else 0.3f, size / if (part == Extra.SURFBOARD) 150f else if (part == Extra.ROCKET || part == Extra.HELICOPTER) 118f else 100f, time * 60f)
-            is Driver -> DriverPainter.icon(c, part, car.with(part).hair, x, area.centerY(), size)
+            is Skin, is Animal, is Hairstyle, is Hair -> DriverPainter.icon(c, car.with(part), x, area.centerY(), size)
             is Hat -> if (part == Hat.NONE) nothing(c, x, area.centerY(), size) else hat(c, part, x, area.centerY(), size / 56f)
-            is Hair -> DriverPainter.icon(c, car.driver, part, x, area.centerY(), size)
             is World -> Scenery.preview(c, part, RectF(area.left + 6f, area.top + 6f, area.right - 6f, area.bottom - 4f))
         }
         if (locked) {
