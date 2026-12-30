@@ -7,6 +7,8 @@ Einträge auf Deutsch und Englisch. / Entries in German and English.
 
 - Store-Eintrag mit Bildern für Tablets und zusätzlichen Hochformat-Bildern für Foldables.
 - *Store listing with pictures for tablets and additional portrait pictures for foldables.*
+- Alle Store-Bilder zeigen den neuen Stand, auch die Hautfarben.
+- *All store pictures show the current look, including the skin colors.*
 - Propeller, Hubschrauber und die anderen drehenden Dach-Extras drehen sich bei voller Fahrt ruhiger.
 - *Propeller, helicopter and the other turning roof extras spin more calmly at full speed.*
 - „Ohne Ende“ statt „Endlos“, kürzere und klarere Hinweise bei der ersten Auswahl und in den Einstellungen.
