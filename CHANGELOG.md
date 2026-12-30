@@ -3,7 +3,7 @@
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Nummern nach [Semantic Versioning](https://semver.org/lang/de/).
 Einträge auf Deutsch und Englisch. / Entries in German and English.
 
-## [Unveröffentlicht / Unreleased]
+## [1.1.0] - 2026-12-30
 
 - Store-Eintrag mit Bildern für Tablets und zusätzlichen Hochformat-Bildern für Foldables.
 - *Store listing with pictures for tablets and additional portrait pictures for foldables.*

@@ -1,0 +1,7 @@
+Neu in 1.1.0:
+* vier Hautfarben für die Kinder am Steuer, alle kostenlos
+* Frisuren haben in der Garage einen eigenen Reiter
+* die Musik der Landschaft läuft überall und ohne Pausen
+* Deko mit Rändern in eigener Farbe: Schwarz umrandet ist nur, was beim Spielen zählt
+* Propeller und Hubschrauber auf dem Dach drehen sich ruhiger
+* klarere Texte bei der ersten Auswahl und in den Einstellungen
