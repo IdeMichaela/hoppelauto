@@ -195,7 +195,7 @@ class GameView(context: Context) : View(context) {
         invalidate()
     }
 
-    /** Beim allerersten Start kommt vor dem Menü die Frage „Endlos oder mit Ende?“. */
+    /** Beim allerersten Start kommt vor dem Menü die Frage „Ohne oder mit Ende?“. */
     fun openFirst() = if (store.modeChosen) openMenu() else open(ModeScreen(this))
 
     /** Zurück ins Menü. Münzen der Runde zählen dort zum Guthaben. */

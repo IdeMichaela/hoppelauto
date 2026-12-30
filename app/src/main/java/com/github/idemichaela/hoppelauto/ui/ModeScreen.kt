@@ -17,7 +17,7 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /**
- * Auswahl beim ersten Start: „Endlos“ oder „Mit Ende“. Zwei kleine Filme zeigen ohne Worte,
+ * Auswahl beim ersten Start: „Ohne Ende“ oder „Mit Ende“. Zwei kleine Filme zeigen ohne Worte,
  * was nach einem Unfall passiert. Später lässt sich das auf der Elternseite ändern.
  */
 class ModeScreen(game: GameView) : Screen(game) {

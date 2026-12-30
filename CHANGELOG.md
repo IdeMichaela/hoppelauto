@@ -9,6 +9,8 @@ Einträge auf Deutsch und Englisch. / Entries in German and English.
 - *Store listing with pictures for tablets and additional portrait pictures for foldables.*
 - Propeller, Hubschrauber und die anderen drehenden Dach-Extras drehen sich bei voller Fahrt ruhiger.
 - *Propeller, helicopter and the other turning roof extras spin more calmly at full speed.*
+- „Ohne Ende“ statt „Endlos“, kürzere und klarere Hinweise bei der ersten Auswahl und in den Einstellungen.
+- *Shorter and clearer hints on the first choice and in the settings.*
 
 ## [1.0.0] - 2026-12-29
 

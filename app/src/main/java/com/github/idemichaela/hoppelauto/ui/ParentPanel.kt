@@ -78,7 +78,7 @@ class ParentPanel(private val context: Context, private val game: GameView, clos
             orientation = LinearLayout.VERTICAL
             section(
                 R.string.settings,
-                option(R.string.sound, null, store.sound) { store.sound = it },
+                option(R.string.sound, R.string.sound_hint, store.sound) { store.sound = it },
                 option(R.string.music, R.string.music_hint, store.music) { store.music = it },
                 option(R.string.bonus, R.string.bonus_hint, store.bonus) { store.bonus = it },
                 option(R.string.endless, R.string.endless_hint, store.endless) { store.endless = it },
@@ -185,10 +185,10 @@ class ParentPanel(private val context: Context, private val game: GameView, clos
     }
 
     /** Schalter samt Erklärung in einem Element: Tippen geht überall, vorgelesen wird alles zusammen. */
-    private fun option(title: Int, hint: Int?, value: Boolean, change: (Boolean) -> Unit) = Switch(context).apply {
+    private fun option(title: Int, hint: Int, value: Boolean, change: (Boolean) -> Unit) = Switch(context).apply {
         text = spoken(SpannableStringBuilder(game.str(title)).apply {
             setSpan(StyleSpan(Typeface.BOLD), 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-            if (hint != null) append("\n" + game.str(hint), RelativeSizeSpan(0.8f), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            append("\n" + game.str(hint), RelativeSizeSpan(0.8f), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         })
         textSize = 18f
         textLocale = locale

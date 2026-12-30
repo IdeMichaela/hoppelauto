@@ -22,11 +22,12 @@
     <string name="mode_endless_hint">After a crash you drive on</string>
     <string name="mode_ending">With an end</string>
     <string name="mode_ending_hint">After a crash the ride is over</string>
-    <string name="mode_later">“Endless” suits the youngest. You can change it later with the info button.</string>
+    <string name="mode_later">“Endless” suits the youngest. You can change this later with the info button.</string>
     <string name="parents_title">For parents</string>
     <string name="sound">Sound effects</string>
+    <string name="sound_hint">Sounds for driving, jumping and collecting coins.</string>
     <string name="music">Music</string>
-    <string name="music_hint">Soft music while driving and jumping, every world has its own.</string>
+    <string name="music_hint">Soft music while driving and jumping.</string>
     <string name="testing">For testing (debug version only)</string>
     <string name="unlock_all">Unlock everything</string>
     <string name="unlock_all_warning">All parts and worlds will count as bought. The only way to undo this is to reset the game.</string>
@@ -35,7 +36,7 @@
     <string name="cancel">Cancel</string>
     <string name="settings">Settings</string>
     <string name="bonus">Bonus tasks</string>
-    <string name="bonus_hint">On: sometimes a small task like “Collect 3 blue stars” appears. Off: just driving and jumping, without stars, balloons and other things to collect.</string>
+    <string name="bonus_hint">On: sometimes a small task like “Collect 3 blue stars” appears. Off: just driving and jumping.</string>
     <string name="to_menu">Back to the menu</string>
     <string name="again">Play again</string>
     <string name="forward">Drive forward</string>

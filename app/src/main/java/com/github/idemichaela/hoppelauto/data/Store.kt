@@ -55,7 +55,7 @@ class Store(context: Context) {
             save { putBoolean("bonus", value) }
         }
 
-    /** Falsch, bis jemand zum ersten Mal zwischen „Endlos“ und „Mit Ende“ gewählt hat. */
+    /** Falsch, bis jemand zum ersten Mal zwischen „Ohne Ende“ und „Mit Ende“ gewählt hat. */
     val modeChosen get() = prefs.getBoolean("modeChosen", false)
 
     /** Merkt sich die Antwort auf die Frage beim ersten Start. */
