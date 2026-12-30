@@ -15,6 +15,8 @@ Einträge auf Deutsch und Englisch. / Entries in German and English.
 - *Treasure chest, hydrant, fish and other scenery have outlines in their own color. Only things that matter for playing, such as obstacles, are outlined in black.*
 - Vier Hautfarben für die Kinder am Steuer, alle kostenlos. Frisuren haben in der Garage jetzt einen eigenen Reiter.
 - *Four skin colors for the children at the wheel, all free. Hairstyles now have their own tab in the garage.*
+- Die Musik der gewählten Landschaft läuft jetzt überall, auch bei der ersten Auswahl, auf der Startseite und in der Garage, und geht ohne Pausen durch. In der Garage wechselt sie schon beim Anprobieren einer Landschaft.
+- *The music of the chosen world now plays everywhere, also on the first choice, the start page and in the garage, and it goes on without breaks. In the garage it changes as soon as a world is tried on.*
 
 ## [1.0.0] - 2026-12-29
 

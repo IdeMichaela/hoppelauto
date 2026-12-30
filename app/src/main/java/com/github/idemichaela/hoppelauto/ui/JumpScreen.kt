@@ -82,7 +82,6 @@ class JumpScreen(game: GameView) : Screen(game) {
         // Zuerst auswürfeln: Die Ergebniskarte wartet das Ende dieses Purzelbaums ab.
         if (events.hit != null) crash = Crash.entries.random()
         sounds(before, events)
-        if (model.state == JumpModel.State.OVER) game.sounds.musicOff() else game.sounds.music(store.world)
         bonus?.let { b ->
             val found = b.update(dt, model.x, -model.y, model.state == JumpModel.State.RUN && tumble < 0f)
             found.right?.let { effects.stars(it.x, groundY + b.y(it), 8) }

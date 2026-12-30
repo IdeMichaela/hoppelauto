@@ -92,36 +92,51 @@ class SoundPlayer(context: Context, private val enabled: () -> Boolean, private 
     /** Laufende Musik. */
     private var track: AudioTrack? = null
 
-    /** Landschaft, deren Musik läuft oder gerade berechnet wird. */
-    private var tune: World? = null
+    /** Landschaft, zu der [track] gehört. */
+    private var playing: World? = null
 
-    /** Zuletzt berechnete Musik, damit „Nochmal“ nicht neu rechnet. */
-    private var rendered: Pair<World, ShortArray>? = null
+    /** Landschaft, deren Musik läuft oder gleich anfängt. */
+    var tune: World? = null
+        private set
 
-    /** Leise Hintergrundmusik der Landschaft. Der Aufruf kommt in jedem Bild. */
+    /** Fertige Musik, je Landschaft gut 1 MB. So wird jede nur einmal berechnet und wechselt danach sofort. */
+    private val rendered = HashMap<World, ShortArray>()
+    private val computing = HashSet<World>()
+
+    /** Leise Hintergrundmusik der Landschaft. Der Aufruf kommt in jedem Bild. Bis die neue Musik berechnet ist, läuft die alte weiter. */
     fun music(world: World) {
         if (!musicEnabled()) return musicOff()
         if (tune == world) return
-        musicOff()
         tune = world
-        rendered?.let { (of, samples) -> if (of == world) return start(samples) }
-        thread(name = "music") {
+        // Schnell wieder zurück, bevor die andere Musik fertig war: nicht von vorn anfangen.
+        if (playing == world) return
+        rendered[world]?.let { return start(world, it) }
+        if (!computing.add(world)) return
+        // Mit wenig Vorrang, damit das Menü beim Start der App nicht ruckelt.
+        thread(name = "music", priority = 4) {
             val samples = Music.render(world)
             main.post {
-                rendered = world to samples
-                // Inzwischen beendet oder schon von einem anderen Aufruf gestartet?
-                if (tune == world && track == null) start(samples)
+                computing -= world
+                rendered[world] = samples
+                // Inzwischen kann die Musik aus oder eine andere gewünscht sein.
+                if (tune == world && playing != world) start(world, samples)
             }
         }
     }
 
     fun musicOff() {
         tune = null
-        track?.release()
-        track = null
+        silence()
     }
 
-    private fun start(samples: ShortArray) {
+    private fun silence() {
+        track?.release()
+        track = null
+        playing = null
+    }
+
+    private fun start(world: World, samples: ShortArray) {
+        silence()
         val format = AudioFormat.Builder().setSampleRate(Synth.RATE).setEncoding(AudioFormat.ENCODING_PCM_16BIT)
             .setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build()
         val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
@@ -136,6 +151,7 @@ class SoundPlayer(context: Context, private val enabled: () -> Boolean, private 
         next.setVolume(MUSIC_VOLUME)
         next.play()
         track = next
+        playing = world
     }
 
     /** Gibt alles frei. Danach ist der Spieler nicht mehr zu gebrauchen. */

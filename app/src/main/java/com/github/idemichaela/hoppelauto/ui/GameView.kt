@@ -16,6 +16,7 @@ import android.view.WindowInsets
 import android.view.accessibility.AccessibilityNodeProvider
 import com.github.idemichaela.hoppelauto.R
 import com.github.idemichaela.hoppelauto.data.Store
+import com.github.idemichaela.hoppelauto.model.World
 import com.github.idemichaela.hoppelauto.render.Controls
 import com.github.idemichaela.hoppelauto.render.GOLD
 import com.github.idemichaela.hoppelauto.render.INK
@@ -36,6 +37,9 @@ abstract class Screen(protected val game: GameView) {
 
     /** Eine Runde läuft: Der Bildschirm soll nicht ausgehen. */
     open val playing get() = false
+
+    /** Landschaft, deren Musik gerade laufen soll. */
+    open val music: World get() = store.world
 
     /** Rechnet [dt] Sekunden weiter, höchstens 0,05. */
     open fun update(dt: Float) {
@@ -184,7 +188,6 @@ class GameView(context: Context) : View(context) {
     fun open(next: Screen) {
         val previous = screen
         previous?.cancel()
-        sounds.musicOff()
         screen = next
         // Nur zwischen zwei Bildschirmen überblenden, beim Start nicht weiß aufblitzen.
         if (previous != null && !calm) fade = 1f
@@ -255,7 +258,11 @@ class GameView(context: Context) : View(context) {
         val now = SystemClock.elapsedRealtimeNanos()
         val dt = if (lastFrame == 0L) 0f else min((now - lastFrame) / 1e9f, 0.05f)
         lastFrame = now
-        if (running) current.update(dt)
+        if (running) {
+            current.update(dt)
+            // Hier statt beim Wechsel des Bildschirms: Zwischen Menü, Garage und Fahrt läuft dieselbe Musik ohne Lücke weiter.
+            sounds.music(current.music)
+        }
         // Auch mit ruhig liegendem Finger anlassen, aber nicht ewig, wenn niemand mehr spielt.
         val awake = current.playing && (touching || SystemClock.uptimeMillis() - lastInput < AWAKE_MILLIS)
         if (keepScreenOn != awake) keepScreenOn = awake

@@ -107,6 +107,43 @@ class GameTest : AndroidTest() {
     }
 
     @Test
+    fun `the music of the chosen world plays on every screen`() {
+        // Beim allerersten Start ist das die Wiese.
+        play(0.1f)
+        assertEquals(World.MEADOW, game.sounds.tune)
+        openMenu()
+        assertEquals(World.MEADOW, game.sounds.tune)
+        press(R.string.garage)
+        assertEquals(World.MEADOW, game.sounds.tune)
+        // Anprobieren wechselt die Musik schon, ohne Kauf ist es danach wieder die alte.
+        while (game.targets.none { it.key == World.SNOW }) game.targets.last { it.key.toString().startsWith("tab") }.action!!.invoke()
+        game.targets.first { it.key == World.SNOW }.action!!.invoke()
+        play(0.1f)
+        assertEquals(World.MEADOW, store.world)
+        assertEquals(World.SNOW, game.sounds.tune)
+        press(R.string.to_menu)
+        assertEquals(World.MEADOW, game.sounds.tune)
+        press(R.string.garage)
+        store.world = World.SNOW
+        play(0.1f)
+        assertEquals(World.SNOW, game.sounds.tune)
+        press(R.string.to_menu)
+        assertEquals(World.SNOW, game.sounds.tune)
+        press(R.string.drive)
+        assertEquals(World.SNOW, game.sounds.tune)
+        store.music = false
+        play(0.1f)
+        assertEquals(null, game.sounds.tune)
+        store.music = true
+        play(0.1f)
+        assertEquals(World.SNOW, game.sounds.tune)
+        game.pause()
+        play(0.1f)
+        assertEquals(null, game.sounds.tune)
+        game.resume()
+    }
+
+    @Test
     fun `the language switch changes the texts`() {
         openMenu()
         assertNotNull(target("Fahren"))
@@ -149,6 +186,7 @@ class GameTest : AndroidTest() {
         press(R.string.jump)
         play(25f)
         assertNotNull(target(game.str(R.string.game_over)))
+        assertEquals(World.MEADOW, game.sounds.tune)
         press(R.string.again)
         assertEquals(null, target(game.str(R.string.game_over)))
         assertFalse(game.inMenu)

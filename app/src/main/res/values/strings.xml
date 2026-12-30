@@ -27,7 +27,7 @@
     <string name="sound">Sound effects</string>
     <string name="sound_hint">Sounds for driving, jumping and collecting coins.</string>
     <string name="music">Music</string>
-    <string name="music_hint">Soft music while driving and jumping.</string>
+    <string name="music_hint">Soft music in the background.</string>
     <string name="testing">For testing (debug version only)</string>
     <string name="unlock_all">Unlock everything</string>
     <string name="unlock_all_warning">All parts and worlds will count as bought. The only way to undo this is to reset the game.</string>

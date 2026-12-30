@@ -26,7 +26,7 @@
     <string name="sound">Soundeffekte</string>
     <string name="sound_hint">Geräusche beim Fahren, Springen und Münzensammeln.</string>
     <string name="music">Musik</string>
-    <string name="music_hint">Leise Musik beim Fahren und Springen.</string>
+    <string name="music_hint">Leise Musik im Hintergrund.</string>
     <string name="testing">Zum Testen (nur Debug-Version)</string>
     <string name="unlock_all">Alles freischalten</string>
     <string name="unlock_all_warning">Alle Teile und Landschaften gelten dann als gekauft. Rückgängig machen lässt sich das nur, indem du den Spielstand zurücksetzt.</string>

@@ -82,6 +82,9 @@ class GarageScreen(game: GameView) : Screen(game) {
     private val shownCar get() = trying?.let { store.car.with(it) } ?: store.car
     private var shake = 0f
 
+    /** Auch eine Landschaft, die nur anprobiert wird, ist gleich zu sehen und zu hören. */
+    override val music get() = trying as? World ?: store.world
+
     init {
         openTab(0)
     }
@@ -204,7 +207,7 @@ class GarageScreen(game: GameView) : Screen(game) {
 
     override fun draw(c: Canvas) {
         layout()
-        Scenery.world = trying as? World ?: store.world
+        Scenery.world = music
         val w = game.vw
         val h = game.vh
         Scenery.backdrop(c, w, h, 0f, time)
